@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="520.0" prefWidth="780.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.serviciodigitalizacion.controller.FromController">
+    <top>
+        <VBox spacing="5.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="10.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+            <children>
+                <Label text="Nuevo Servicio de Digitalización">
+                    <font>
+                        <Font name="System Bold" size="20.0" />
+                    </font>
+                </Label>
+                <Separator />
+            </children>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="15.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="10.0" left="20.0" right="20.0" top="5.0" />
+            </padding>
+            <children>
+                <GridPane hgap="15.0" vgap="12.0">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="110.0" prefWidth="120.0" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="200.0" />
+                        <ColumnConstraints minWidth="110.0" prefWidth="120.0" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="200.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                    </rowConstraints>
+                    <children>
+                        <Label text="Código:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="txtCodigo" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                        <Label text="Fecha:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                        <TextField fx:id="txtFecha" promptText="Ej. AAAA-MM-DD" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                        <Label text="Descripción:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtDescripcion" promptText="Ej. Acta fundacional 1920" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="1" />
+
+                        <Label text="Institución:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <ComboBox fx:id="cmbInstitucion" maxWidth="Infinity" promptText="Seleccione institución..." GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="2" />
+                    </children>
+                </GridPane>
+
+                <Separator />
+
+                <HBox alignment="CENTER_LEFT" spacing="15.0">
+                    <children>
+                        <Label text="Tipo de Servicio:">
+                            <font>
+                                <Font name="System Bold" size="13.0" />
+                            </font>
+                        </Label>
+                        <ComboBox fx:id="cmbTipo" prefWidth="250.0" promptText="Seleccione tipo..." />
+                    </children>
+                </HBox>
+
+                <HBox spacing="30.0" VBox.vgrow="ALWAYS">
+                    <children>
+                        <VBox fx:id="vboxDocumento" spacing="12.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label text="Documento Encuadernado">
+                                    <font>
+                                        <Font name="System Bold" size="14.0" />
+                                    </font>
+                                </Label>
+                                <GridPane hgap="10.0" vgap="12.0">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="120.0" />
+                                        <ColumnConstraints hgrow="ALWAYS" />
+                                    </columnConstraints>
+                                    <rowConstraints>
+                                        <RowConstraints />
+                                        <RowConstraints />
+                                    </rowConstraints>
+                                    <children>
+                                        <Label text="Cant. Páginas:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                        <TextField fx:id="txtPaginas" promptText="Ej. 120" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                        <Label text="Conservación:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                        <ComboBox fx:id="cmbConservacion" maxWidth="Infinity" promptText="Seleccione..." GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    </children>
+                                </GridPane>
+                            </children>
+                        </VBox>
+
+                        <Separator orientation="VERTICAL" />
+
+                        <VBox fx:id="vboxFotografia" spacing="12.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label text="Fotografía">
+                                    <font>
+                                        <Font name="System Bold" size="14.0" />
+                                    </font>
+                                </Label>
+                                <GridPane hgap="10.0" vgap="12.0">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="125.0" />
+                                        <ColumnConstraints hgrow="ALWAYS" />
+                                    </columnConstraints>
+                                    <rowConstraints>
+                                        <RowConstraints />
+                                        <RowConstraints />
+                                        <RowConstraints />
+                                    </rowConstraints>
+                                    <children>
+                                        <Label text="Resolución (DPI):" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                        <ComboBox fx:id="cmbResolucion" maxWidth="Infinity" promptText="Seleccione..." GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                        <Label text="Cant. Imágenes:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                        <TextField fx:id="txtCantidadImagenes" promptText="Ej. 15" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                        <Label text="Formato :" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                        <CheckBox fx:id="chkColor" mnemonicParsing="false" text="Digitalización a color" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                    </children>
+                                </GridPane>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="10.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="15.0" />
+            </padding>
+            <children>
+                <Label fx:id="lblMensaje" maxWidth="Infinity" wrapText="true" HBox.hgrow="ALWAYS">
+                    <font>
+                        <Font name="System Bold" size="12.0" />
+                    </font>
+                </Label>
+                <Button mnemonicParsing="false" onAction="#volverTabla" text="Volver" />
+                <Button mnemonicParsing="false" onAction="#guardarDigitalizacion" text="Guardar" />
+            </children>
+        </HBox>
+    </bottom>
+</BorderPane>

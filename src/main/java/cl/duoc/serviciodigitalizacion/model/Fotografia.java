@@ -1,0 +1,64 @@
+package cl.duoc.serviciodigitalizacion.model;
+
+import java.time.LocalDate;
+
+
+public class Fotografia extends Digitalizacion implements IColorable{
+
+    private int canImagenes;
+    private String resolucion;
+    private boolean AColor;
+
+
+    public Fotografia(int id, String codigo, String descripcion, LocalDate fecha, String estado, int canImagenes, String resolucion, boolean AColor) {
+        super(id, codigo, descripcion, fecha, estado);
+        this.canImagenes = canImagenes;
+        this.resolucion = resolucion;
+        this.AColor = AColor;
+    }
+
+    public int getCanImagenes() {
+        return canImagenes;
+    }
+
+    public void setCanImagenes(int canImagenes) {
+        this.canImagenes = canImagenes;
+    }
+
+    public String getResolucion() {
+        return resolucion;
+    }
+
+    public void setResolucion(String resolucion) {
+        this.resolucion = resolucion;
+    }
+
+    @Override
+    public boolean esAColor() {
+        return AColor;
+    }
+
+    @Override
+    public void activarColor() {
+        this.AColor = true;
+    }
+
+    @Override
+    public int calcularValor(){
+        int total = 0;
+        if(resolucion.equals("300")){
+            total += canImagenes*300;
+        }else if(resolucion.equals("600")){
+            total += canImagenes*500;
+        }else if(resolucion.equals("1200")){
+            total += canImagenes*800;
+        }else{
+            throw new IllegalArgumentException("resolucion no valida: "+resolucion);
+        }
+
+        if(esAColor())
+            total += 100*canImagenes;
+
+        return total;
+    }
+}

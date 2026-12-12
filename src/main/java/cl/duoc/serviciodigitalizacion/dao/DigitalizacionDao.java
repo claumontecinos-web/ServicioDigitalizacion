@@ -1,0 +1,91 @@
+package cl.duoc.serviciodigitalizacion.dao;
+
+import cl.duoc.serviciodigitalizacion.database.DatabaseConnection;
+import cl.duoc.serviciodigitalizacion.model.DocEncuadernado;
+import cl.duoc.serviciodigitalizacion.model.Digitalizacion;
+import cl.duoc.serviciodigitalizacion.model.Fotografia;
+
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public class DigitalizacionDao {
+    public List<Digitalizacion> listarTodos() {
+        List<Digitalizacion> listaServicios = new ArrayList<>();
+        String sql = "SELECT * FROM servicio ORDER BY id";
+
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            int tipo;
+            while (rs.next()) {
+                tipo = rs.getInt("id_tipo");
+                if (tipo == 1) {
+                    listaServicios.add(new DocEncuadernado(rs.getInt("id"),
+                            rs.getString("codigo"),
+                            rs.getString("descripcion"),
+                            rs.getDate("fecha").toLocalDate(),
+                            rs.getString("estado"),
+                            rs.getInt("paginas"),
+                            rs.getString("conservacion")));
+                }else if(tipo == 2){
+                    listaServicios.add(new Fotografia(rs.getInt("id"),
+                            rs.getString("codigo"),
+                            rs.getString("descripcion"),
+                            rs.getDate("fecha").toLocalDate(),
+                            rs.getString("estado"),
+                            rs.getInt("cantidad_imagenes"),
+                            rs.getString("resolucion"),
+                            rs.getBoolean("color")));
+                }
+            }
+        } catch (SQLException e) {
+            throw new IllegalArgumentException("Error al listar los servicios desde la base de datos");
+        }
+        return listaServicios;
+    }
+
+    public void insertar(Digitalizacion digi) throws SQLException {
+        if (digi instanceof DocEncuadernado ){
+            DocEncuadernado doc = (DocEncuadernado) digi;
+            String sql = "INSERT INTO servicio(codigo, descripcion, fecha,estado,paginas,conservacion,id_tipo) VALUES (?,?,?,?,?,?,?)";
+            Connection con = DatabaseConnection.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql);
+            ps.setString(1, doc.getCodigo());
+            ps.setString(2, doc.getDescripcion());
+            ps.setDate(3, Date.valueOf(doc.getFecha()));
+            ps.setString(4,doc.getEstado());
+            ps.setInt(5, doc.getPaginas());
+            ps.setString(6,doc.getConservacion());
+            ps.setInt(7, 1);
+            ps.executeUpdate();
+        }   else if (digi instanceof Fotografia ){
+            Fotografia foto = (Fotografia) digi;
+            String sql = "INSERT INTO servicio(codigo, descripcion, fecha,estado,resolucion,cantidad_imagenes,color,id_tipo) VALUES (?,?,?,?,?,?,?,?)";
+            Connection con = DatabaseConnection.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql);
+            ps.setString(1, foto.getCodigo());
+            ps.setString(2, foto.getDescripcion());
+            ps.setDate(3, Date.valueOf(foto.getFecha()));
+            ps.setString(4,foto.getEstado());
+            ps.setString(5, foto.getResolucion());
+            ps.setInt(6,foto.getCanImagenes());
+            ps.setBoolean(7,foto.esAColor());
+            ps.setInt(8, 2);
+            ps.executeUpdate();
+        }
+    }
+
+    public void eliminar(int idd){
+        String sql = "DELETE FROM servicio WHERE id=?";
+        Connection con = null;
+        try {
+            con = DatabaseConnection.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql);
+            ps.setInt(1, idd);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+}

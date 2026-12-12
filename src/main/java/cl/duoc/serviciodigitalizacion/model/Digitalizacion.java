@@ -16,10 +16,10 @@ public abstract class Digitalizacion {
 
     public Digitalizacion(int id, String codigo, String descripcion, LocalDate fecha, String estado) {
         this.id = id;
-        this.codigo = codigo;
-        this.descripcion = descripcion;
+        setCodigo(codigo);
+        setDescripcion(descripcion);
         this.fecha = fecha;
-        this.estado = estado;
+        setEstado(estado);
     }
 
     public int getId() {
@@ -35,6 +35,8 @@ public abstract class Digitalizacion {
     }
 
     public void setCodigo(String codigo) {
+        if(codigo.trim().isEmpty())
+            throw new IllegalArgumentException("el codigo no puede estar vacio");
         this.codigo = codigo;
     }
 
@@ -43,6 +45,8 @@ public abstract class Digitalizacion {
     }
 
     public void setDescripcion(String descripcion) {
+        if(descripcion.trim().isEmpty())
+            throw new IllegalArgumentException("la descripcion no puede estar vacio");
         this.descripcion = descripcion;
     }
 
@@ -59,6 +63,8 @@ public abstract class Digitalizacion {
     }
 
     public void setEstado(String estado) {
+        if(estado.isEmpty())
+            throw new IllegalArgumentException("seleccione un estado");
         this.estado = estado;
     }
 

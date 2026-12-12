@@ -27,7 +27,7 @@ public class DigitalizacionRepository {
         try {
             listaDigitalizaciones.addAll(dao.listarTodos());
         }catch (IllegalArgumentException e ){
-            throw new IllegalArgumentException("al intentar cargar los datos a la lista");
+            throw new IllegalArgumentException(e);
         }
     }
 
@@ -36,12 +36,13 @@ public class DigitalizacionRepository {
         int fotoCon = 0;
         int instCon = 0;
         for(Digitalizacion dig : listaDigitalizaciones) {
-            if (dig instanceof DocEncuadernado && !dig.getEstado().equals("Cerrado"))
+            if (dig instanceof DocEncuadernado && !dig.getEstado().equals("Cerrado")){
                 docCon += 1;
+            }
             else if (dig instanceof Fotografia && !dig.getEstado().equals("Cerrado"))
                 fotoCon += 1;
-
         }
+
         if(nuevo instanceof DocEncuadernado)
             if(docCon >= 8)
                 throw new IllegalArgumentException("solo se pueden tener hasta 8 trabajos de documentos registrados activos");

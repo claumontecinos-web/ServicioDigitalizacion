@@ -12,7 +12,7 @@ public class Fotografia extends Digitalizacion implements IColorable{
 
     public Fotografia(int id, String codigo, String descripcion, LocalDate fecha, String estado, int canImagenes, String resolucion, boolean AColor) {
         super(id, codigo, descripcion, fecha, estado);
-        this.canImagenes = canImagenes;
+        setCanImagenes(canImagenes);
         this.resolucion = resolucion;
         this.AColor = AColor;
     }
@@ -22,6 +22,9 @@ public class Fotografia extends Digitalizacion implements IColorable{
     }
 
     public void setCanImagenes(int canImagenes) {
+        if(canImagenes < 1 || canImagenes > 500){
+            throw new IllegalArgumentException("la cantidad de imagenes debe ser de 1 a 500");
+        }
         this.canImagenes = canImagenes;
     }
 
@@ -52,10 +55,7 @@ public class Fotografia extends Digitalizacion implements IColorable{
             total += canImagenes*500;
         }else if(resolucion.equals("1200")){
             total += canImagenes*800;
-        }else{
-            throw new IllegalArgumentException("resolucion no valida: "+resolucion);
         }
-
         if(esAColor())
             total += 100*canImagenes;
 

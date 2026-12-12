@@ -9,8 +9,11 @@ public class DocEncuadernado extends Digitalizacion {
 
     public DocEncuadernado(int id, String codigo, String descripcion, LocalDate fecha, String estado, int paginas, String conservacion) {
         super(id, codigo, descripcion, fecha, estado);
-        this.paginas = paginas;
+        setPaginas(paginas);
         this.conservacion = conservacion;
+    }
+
+    public DocEncuadernado() {
     }
 
     public int getPaginas() {
@@ -18,9 +21,11 @@ public class DocEncuadernado extends Digitalizacion {
     }
 
     public void setPaginas(int paginas) {
+        if (paginas < 1 || paginas > 500) {
+            throw new IllegalArgumentException("el numero de paginas debe ser un numero entero de 1 a 500");
+        }
         this.paginas = paginas;
     }
-
     public String getConservacion() {
         return conservacion;
     }

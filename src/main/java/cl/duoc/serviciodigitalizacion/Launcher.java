@@ -9,6 +9,7 @@ public class Launcher extends Application{
     public void start(Stage stage) {
         App.setStage(stage);
         App.showView("tabla-view.fxml", "servicios registrados");
+
     }
 
     public static void main(String[] args) {launch(args);

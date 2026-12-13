@@ -1,7 +1,6 @@
 package cl.duoc.serviciodigitalizacion.controller;
 
 import cl.duoc.serviciodigitalizacion.App;
-import cl.duoc.serviciodigitalizacion.model.Digitalizacion;
 import cl.duoc.serviciodigitalizacion.model.DocEncuadernado;
 import cl.duoc.serviciodigitalizacion.model.Fotografia;
 import cl.duoc.serviciodigitalizacion.repository.DigitalizacionRepository;
@@ -44,7 +43,7 @@ public class FromController {
     }
 
     @FXML
-    private void guardarDigitalizacion() throws SQLException {
+    private void guardarTrabajo() throws SQLException {
 
         String codigo=txtCodigo.getText();
         String descripcion=txtDescripcion.getText();

@@ -3,7 +3,7 @@ package cl.duoc.serviciodigitalizacion.model;
 import java.time.LocalDate;
 
 
-public class Fotografia extends Digitalizacion implements IColorable{
+public class Fotografia extends TrabajoDigitalizacion implements IColorable{
 
     private int canImagenes;
     private String resolucion;

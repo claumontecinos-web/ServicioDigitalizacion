@@ -1,9 +1,8 @@
 package cl.duoc.serviciodigitalizacion.model;
 
 import java.time.LocalDate;
-import java.util.Date;
 
-public abstract class Digitalizacion {
+public abstract class TrabajoDigitalizacion {
     private int id;
     private String codigo;
     private String descripcion;
@@ -11,10 +10,10 @@ public abstract class Digitalizacion {
     private String estado;
 
 
-    public Digitalizacion() {
+    public TrabajoDigitalizacion() {
     }
 
-    public Digitalizacion(int id, String codigo, String descripcion, LocalDate fecha, String estado) {
+    public TrabajoDigitalizacion(int id, String codigo, String descripcion, LocalDate fecha, String estado) {
         this.id = id;
         setCodigo(codigo);
         setDescripcion(descripcion);

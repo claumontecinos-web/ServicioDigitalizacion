@@ -59,7 +59,8 @@
             <children>
                 <Label fx:id="lblEstado" text="Label" />
                 <Button mnemonicParsing="false" onAction="#abrirFormulario" text="Nuevo Servicio" />
-                <Button mnemonicParsing="false" onAction="#eliminarDigitalizacion" text="Eliminar Seleccionado" />
+                <Button mnemonicParsing="false" onAction="#cambiarEstado" text="Avanzar Estado" />
+                <Button mnemonicParsing="false" onAction="#eliminarTrabajo" text="Eliminar Seleccionado" />
             </children>
         </HBox>
     </bottom>

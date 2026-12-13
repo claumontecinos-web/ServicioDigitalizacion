@@ -1,9 +1,8 @@
 package cl.duoc.serviciodigitalizacion.model;
 
 import java.time.LocalDate;
-import java.util.Date;
 
-public class DocEncuadernado extends Digitalizacion {
+public class DocEncuadernado extends TrabajoDigitalizacion {
     private int paginas;
     private String conservacion;
 

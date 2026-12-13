@@ -2,7 +2,7 @@ package cl.duoc.serviciodigitalizacion.dao;
 
 import cl.duoc.serviciodigitalizacion.database.DatabaseConnection;
 import cl.duoc.serviciodigitalizacion.model.DocEncuadernado;
-import cl.duoc.serviciodigitalizacion.model.Digitalizacion;
+import cl.duoc.serviciodigitalizacion.model.TrabajoDigitalizacion;
 import cl.duoc.serviciodigitalizacion.model.Fotografia;
 
 import java.sql.*;
@@ -10,8 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DigitalizacionDao {
-    public List<Digitalizacion> listarTodos() {
-        List<Digitalizacion> listaServicios = new ArrayList<>();
+    public List<TrabajoDigitalizacion> listarTodos() {
+        List<TrabajoDigitalizacion> listaServicios = new ArrayList<>();
         String sql = "SELECT * FROM servicio ORDER BY id";
 
         try (Connection con = DatabaseConnection.getConnection();
@@ -45,7 +45,7 @@ public class DigitalizacionDao {
         return listaServicios;
     }
 
-    public void insertar(Digitalizacion digi) throws SQLException {
+    public void insertar(TrabajoDigitalizacion digi) throws SQLException {
         if (digi instanceof DocEncuadernado ){
             DocEncuadernado doc = (DocEncuadernado) digi;
             String sql = "INSERT INTO servicio(codigo, descripcion, fecha,estado,paginas,conservacion,id_tipo) VALUES (?,?,?,?,?,?,?)";
@@ -72,6 +72,37 @@ public class DigitalizacionDao {
             ps.setInt(6,foto.getCanImagenes());
             ps.setBoolean(7,foto.esAColor());
             ps.setInt(8, 2);
+            ps.executeUpdate();
+        }
+    }
+
+    public void actualizar(TrabajoDigitalizacion digitalizacion) throws SQLException {
+        if (digitalizacion instanceof DocEncuadernado) {
+            DocEncuadernado doc=(DocEncuadernado) digitalizacion;
+            String sql = "UPDATE servicio SET codigo=?, descripcion=?, fecha=?,estado=?,paginas=?,conservacion=?,id_tipo=1 WHERE id=?";
+            Connection con = DatabaseConnection.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql);
+            ps.setString(1, doc.getCodigo());
+            ps.setString(2, doc.getDescripcion());
+            ps.setDate(3, Date.valueOf(doc.getFecha()));
+            ps.setString(4, doc.getEstado());
+            ps.setInt(5, doc.getPaginas());
+            ps.setString(6,doc.getConservacion());
+            ps.setInt(7,doc.getId());
+            ps.executeUpdate();
+        }   else if (digitalizacion instanceof Fotografia) {
+            Fotografia foto = (Fotografia) digitalizacion;
+            String sql = "UPDATE servicio SET codigo=?, descripcion=?, fecha=?,estado=?,paginas=?,conservacion=?,color=?,id_tipo=2 WHERE id=?";
+            Connection con = DatabaseConnection.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql);
+            ps.setString(1, foto.getCodigo());
+            ps.setString(2, foto.getDescripcion());
+            ps.setDate(3, Date.valueOf(foto.getFecha()));
+            ps.setString(4, foto.getEstado());
+            ps.setString(5, foto.getResolucion());
+            ps.setInt(6, foto.getCanImagenes());
+            ps.setBoolean(7, foto.esAColor());
+            ps.setInt(8, foto.getId());
             ps.executeUpdate();
         }
     }

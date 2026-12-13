@@ -1,7 +1,7 @@
 package cl.duoc.serviciodigitalizacion.repository;
 
 import cl.duoc.serviciodigitalizacion.dao.DigitalizacionDao;
-import cl.duoc.serviciodigitalizacion.model.Digitalizacion;
+import cl.duoc.serviciodigitalizacion.model.TrabajoDigitalizacion;
 import cl.duoc.serviciodigitalizacion.model.DocEncuadernado;
 import cl.duoc.serviciodigitalizacion.model.Fotografia;
 
@@ -12,14 +12,16 @@ import java.util.List;
 
 public class DigitalizacionRepository {
     private static DigitalizacionDao dao = new DigitalizacionDao();
-    private static List<Digitalizacion> listaDigitalizaciones = new ArrayList<>();
+    private static List<TrabajoDigitalizacion> listaDigitalizaciones = new ArrayList<>();
 
     public DigitalizacionRepository() {
     }
 
-    public static List<Digitalizacion> getDigitalizaciones(){
-        if(listaDigitalizaciones.isEmpty())
-            cargarDigitalizaciones();
+    public static List<TrabajoDigitalizacion> getTrabajosDigitalizacion(){
+
+        listaDigitalizaciones.clear();
+        //if(listaDigitalizaciones.isEmpty())
+        cargarDigitalizaciones();
         return listaDigitalizaciones;
     }
 
@@ -27,15 +29,15 @@ public class DigitalizacionRepository {
         try {
             listaDigitalizaciones.addAll(dao.listarTodos());
         }catch (IllegalArgumentException e ){
-            throw new IllegalArgumentException(e);
+            throw new IllegalArgumentException(e.getMessage());
         }
     }
 
-    public static void guardarNuevo(Digitalizacion nuevo) throws SQLException {
+    public static void guardarNuevo(TrabajoDigitalizacion nuevo) throws SQLException {
         int docCon = 0;
         int fotoCon = 0;
         int instCon = 0;
-        for(Digitalizacion dig : listaDigitalizaciones) {
+        for(TrabajoDigitalizacion dig : listaDigitalizaciones) {
             if (dig instanceof DocEncuadernado && !dig.getEstado().equals("Cerrado")){
                 docCon += 1;
             }
@@ -53,7 +55,11 @@ public class DigitalizacionRepository {
         listaDigitalizaciones.add(nuevo);
     }
 
-    public static void eliminar(Digitalizacion selecionado){
+    public static void actualizarDigitalizacion(TrabajoDigitalizacion actualizado) throws SQLException {
+        dao.actualizar(actualizado);
+    }
+
+    public static void eliminar(TrabajoDigitalizacion selecionado){
         dao.eliminar(selecionado.getId());
         listaDigitalizaciones.remove(selecionado);
     }

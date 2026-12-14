@@ -19,9 +19,9 @@ public class App  {
     }
 
     public static void showView(String fxml, String title) {
-        URL resource = App.class.getResource("/cl/duoc/serviciodigitalizacion/view/" + fxml);
+        URL vista = App.class.getResource("/cl/duoc/serviciodigitalizacion/view/" + fxml);
         try {
-            Parent root = new FXMLLoader(resource).load();
+            Parent root = new FXMLLoader(vista).load();
             Scene scene = new Scene(root);
             mainStage.setTitle(title);
             mainStage.setScene(scene);

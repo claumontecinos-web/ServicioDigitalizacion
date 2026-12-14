@@ -9,7 +9,7 @@ public class DocEncuadernado extends TrabajoDigitalizacion {
     public DocEncuadernado(int id, String codigo, String descripcion, LocalDate fecha, String estado, int paginas, String conservacion) {
         super(id, codigo, descripcion, fecha, estado);
         setPaginas(paginas);
-        this.conservacion = conservacion;
+        setConservacion(conservacion);
     }
 
     public DocEncuadernado() {
@@ -30,7 +30,10 @@ public class DocEncuadernado extends TrabajoDigitalizacion {
     }
 
     public void setConservacion(String conservacion) {
-        this.conservacion = conservacion;
+        if(conservacion.equals("Normal") || conservacion.equals("Delicado"))
+            this.conservacion = conservacion;
+        else
+            throw new IllegalArgumentException("conservacion no valido");
     }
     @Override
     public int calcularValor(){

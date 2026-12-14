@@ -4,7 +4,7 @@ import cl.duoc.serviciodigitalizacion.App;
 import cl.duoc.serviciodigitalizacion.model.DocEncuadernado;
 import cl.duoc.serviciodigitalizacion.model.Fotografia;
 import cl.duoc.serviciodigitalizacion.model.TrabajoDigitalizacion;
-import cl.duoc.serviciodigitalizacion.repository.DigitalizacionRepository;
+import cl.duoc.serviciodigitalizacion.repository.TrabajoDigitalizacionRepository;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -29,25 +29,26 @@ public class TablaController {
 
     @FXML private Label lblEstado;
 
-    private final ObservableList<TrabajoDigitalizacion> listaObs = FXCollections.observableArrayList();
+    private final ObservableList<TrabajoDigitalizacion> listaObsTrabajos = FXCollections.observableArrayList();
 
     @FXML
     public void initialize() {
         colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
-        colTipo.setCellValueFactory(cellData -> {
-                    TrabajoDigitalizacion di = cellData.getValue();
-                    String tipo="";
-                    if (di instanceof DocEncuadernado) {
-                        tipo = "Documento encuadernado";
-                    } else if (di instanceof Fotografia) {
-                        tipo = "Fotografia";
-                    }
-                    return new SimpleStringProperty(tipo);
-                });
         colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
         colValor.setCellValueFactory(new PropertyValueFactory<>("valorTotal"));
+        colTipo.setCellValueFactory(cellData -> {
+            TrabajoDigitalizacion di = cellData.getValue();
+            String tipo="";
+            if (di instanceof DocEncuadernado) {
+                tipo = "Documento encuadernado";
+            } else if (di instanceof Fotografia) {
+                tipo = "Fotografia";
+            }
+            return new SimpleStringProperty(tipo);
+        });
 
-        tblDigitalizacion.setItems(listaObs);
+
+        tblDigitalizacion.setItems(listaObsTrabajos);
         cargarTrabajos();
     }
 
@@ -56,19 +57,19 @@ public class TablaController {
         TrabajoDigitalizacion seleccionado = tblDigitalizacion.getSelectionModel().getSelectedItem();
         if (seleccionado == null) {
             Alert alerta = new Alert(Alert.AlertType.INFORMATION);
-            alerta.setTitle("Selecciona un servicio");
+            alerta.setTitle("Selecciona un trabajo");
             alerta.setHeaderText(null);
             alerta.setContentText("Selecciona una fila de la tabla antes de eliminar.");
             alerta.showAndWait();
             return;
         }
-        DigitalizacionRepository.eliminar(seleccionado);
+        TrabajoDigitalizacionRepository.eliminar(seleccionado);
         cargarTrabajos();
     }
 
     public void cargarTrabajos()  {
         try {
-            listaObs.setAll(DigitalizacionRepository.getTrabajosDigitalizacion());
+            listaObsTrabajos.setAll(TrabajoDigitalizacionRepository.getTrabajosDigitalizacion());
         } catch (Exception e) {
             mostrarError(e.getMessage());
         }
@@ -76,7 +77,7 @@ public class TablaController {
 
     @FXML
     private void abrirFormulario() {
-        App.showView("form-view.fxml", "Registrar Servicio");
+        App.showView("form-view.fxml", "Registrar Trabajo");
     }
 
     @FXML
@@ -84,7 +85,7 @@ public class TablaController {
         TrabajoDigitalizacion seleccionado = tblDigitalizacion.getSelectionModel().getSelectedItem();
 
         if(seleccionado == null){
-            mostrarError("seleccione un servicio");
+            mostrarError("seleccione un trabajo");
             return;
         }
 
@@ -98,7 +99,7 @@ public class TablaController {
             mostrarError("Servicio ya cerrado");
         }
         try {
-            DigitalizacionRepository.actualizarDigitalizacion(seleccionado);
+            TrabajoDigitalizacionRepository.actualizarDigitalizacion(seleccionado);
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

@@ -3,7 +3,7 @@ package cl.duoc.serviciodigitalizacion.controller;
 import cl.duoc.serviciodigitalizacion.App;
 import cl.duoc.serviciodigitalizacion.model.DocEncuadernado;
 import cl.duoc.serviciodigitalizacion.model.Fotografia;
-import cl.duoc.serviciodigitalizacion.repository.DigitalizacionRepository;
+import cl.duoc.serviciodigitalizacion.repository.TrabajoDigitalizacionRepository;
 import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
@@ -35,6 +35,23 @@ public class FromController {
         cmbTipo.getItems().addAll("Documento","Fotografia");
         cmbConservacion.getItems().addAll("Normal","Delicada");
         cmbResolucion.getItems().addAll("300","600","1200");
+
+        txtPaginas.setDisable(true);
+        cmbConservacion.setDisable(true);
+        cmbResolucion.setDisable(true);
+        txtCantidadImagenes.setDisable(true);
+        chkColor.setDisable(true);
+        cmbTipo.setOnAction((e) -> {
+            String tipo= (String) cmbTipo.getValue();
+            txtPaginas.setDisable(!"Documento".equals(tipo));
+            cmbConservacion.setDisable(!"Documento".equals(tipo));
+
+            cmbResolucion.setDisable(!"Fotografia".equals(tipo));
+            txtCantidadImagenes.setDisable(!"Fotografia".equals(tipo));
+            chkColor.setDisable(!"Fotografia".equals(tipo));
+        });
+
+
     }
 
     @FXML
@@ -43,10 +60,17 @@ public class FromController {
     }
 
     @FXML
-    private void guardarTrabajo() throws SQLException {
+    private void guardarTrabajoDigitalizacion() throws SQLException {
 
         String codigo=txtCodigo.getText();
+        if(codigo.trim().isEmpty()){
+            mostrarError("codigo vacio");
+            return;
+        }
         String descripcion=txtDescripcion.getText();
+        if(descripcion.trim().isEmpty()){
+            mostrarError("descripcion vacio");
+        }
         String estado = "Registrado";
         LocalDate fecha;
         try {
@@ -77,7 +101,7 @@ public class FromController {
 
             try {
                 DocEncuadernado doc = new DocEncuadernado(0, codigo,descripcion,fecha,estado, paginas,conservacion);
-                DigitalizacionRepository.guardarNuevo(doc);
+                TrabajoDigitalizacionRepository.guardarNuevo(doc);
             } catch ( IllegalArgumentException e) {
                 mostrarError(e.getMessage());
             }
@@ -100,7 +124,7 @@ public class FromController {
 
             try {
                 Fotografia foto = new Fotografia(0,codigo,descripcion,fecha,estado,canImagenes,resolucion,aColor);
-                DigitalizacionRepository.guardarNuevo(foto);
+                TrabajoDigitalizacionRepository.guardarNuevo(foto);
             }catch (IllegalArgumentException e){
                 mostrarError(e.getMessage());
                 return;

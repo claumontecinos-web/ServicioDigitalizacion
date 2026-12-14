@@ -11,7 +11,7 @@ import java.util.List;
 
 public class DigitalizacionDao {
     public List<TrabajoDigitalizacion> listarTodos() {
-        List<TrabajoDigitalizacion> listaServicios = new ArrayList<>();
+        List<TrabajoDigitalizacion> listaTrabajos = new ArrayList<>();
         String sql = "SELECT * FROM servicio ORDER BY id";
 
         try (Connection con = DatabaseConnection.getConnection();
@@ -21,7 +21,7 @@ public class DigitalizacionDao {
             while (rs.next()) {
                 tipo = rs.getInt("id_tipo");
                 if (tipo == 1) {
-                    listaServicios.add(new DocEncuadernado(rs.getInt("id"),
+                    listaTrabajos.add(new DocEncuadernado(rs.getInt("id"),
                             rs.getString("codigo"),
                             rs.getString("descripcion"),
                             rs.getDate("fecha").toLocalDate(),
@@ -29,7 +29,7 @@ public class DigitalizacionDao {
                             rs.getInt("paginas"),
                             rs.getString("conservacion")));
                 }else if(tipo == 2){
-                    listaServicios.add(new Fotografia(rs.getInt("id"),
+                    listaTrabajos.add(new Fotografia(rs.getInt("id"),
                             rs.getString("codigo"),
                             rs.getString("descripcion"),
                             rs.getDate("fecha").toLocalDate(),
@@ -40,9 +40,11 @@ public class DigitalizacionDao {
                 }
             }
         } catch (SQLException e) {
-            throw new IllegalArgumentException("Error al listar los servicios desde la base de datos");
+            throw new IllegalArgumentException("Error al listar los trabajos desde la base de datos");
+        }catch (IllegalArgumentException e){
+            throw new IllegalArgumentException("al cargar el dao : "+e.getMessage());
         }
-        return listaServicios;
+        return listaTrabajos;
     }
 
     public void insertar(TrabajoDigitalizacion digi) throws SQLException {

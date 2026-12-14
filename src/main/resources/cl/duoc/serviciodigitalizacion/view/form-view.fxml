@@ -157,7 +157,7 @@
                     </font>
                 </Label>
                 <Button mnemonicParsing="false" onAction="#volverTabla" text="Volver" />
-                <Button mnemonicParsing="false" onAction="#guardarTrabajo" text="Guardar" />
+                <Button mnemonicParsing="false" onAction="#guardarTrabajoDigitalizacion" text="Guardar" />
             </children>
         </HBox>
     </bottom>

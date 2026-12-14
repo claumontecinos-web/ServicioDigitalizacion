@@ -10,24 +10,23 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DigitalizacionRepository {
+public class TrabajoDigitalizacionRepository {
     private static DigitalizacionDao dao = new DigitalizacionDao();
-    private static List<TrabajoDigitalizacion> listaDigitalizaciones = new ArrayList<>();
+    private static List<TrabajoDigitalizacion> listaTrabajosDigitalizacion = new ArrayList<>();
 
-    public DigitalizacionRepository() {
+    public TrabajoDigitalizacionRepository() {
     }
 
     public static List<TrabajoDigitalizacion> getTrabajosDigitalizacion(){
 
-        listaDigitalizaciones.clear();
-        //if(listaDigitalizaciones.isEmpty())
+        listaTrabajosDigitalizacion.clear();
         cargarDigitalizaciones();
-        return listaDigitalizaciones;
+        return listaTrabajosDigitalizacion;
     }
 
     public static void cargarDigitalizaciones() {
         try {
-            listaDigitalizaciones.addAll(dao.listarTodos());
+            listaTrabajosDigitalizacion.addAll(dao.listarTodos());
         }catch (IllegalArgumentException e ){
             throw new IllegalArgumentException(e.getMessage());
         }
@@ -37,7 +36,7 @@ public class DigitalizacionRepository {
         int docCon = 0;
         int fotoCon = 0;
         int instCon = 0;
-        for(TrabajoDigitalizacion dig : listaDigitalizaciones) {
+        for(TrabajoDigitalizacion dig : listaTrabajosDigitalizacion) {
             if (dig instanceof DocEncuadernado && !dig.getEstado().equals("Cerrado")){
                 docCon += 1;
             }
@@ -52,7 +51,6 @@ public class DigitalizacionRepository {
             if (fotoCon >= 8)
                 throw new IllegalArgumentException("solo se pueden tener hasta 8 trabajos de fotografia registrados activos");
         dao.insertar(nuevo);
-        listaDigitalizaciones.add(nuevo);
     }
 
     public static void actualizarDigitalizacion(TrabajoDigitalizacion actualizado) throws SQLException {
@@ -61,6 +59,5 @@ public class DigitalizacionRepository {
 
     public static void eliminar(TrabajoDigitalizacion selecionado){
         dao.eliminar(selecionado.getId());
-        listaDigitalizaciones.remove(selecionado);
     }
 }

@@ -9,7 +9,6 @@ public abstract class TrabajoDigitalizacion {
     private LocalDate fecha;
     private String estado;
 
-
     public TrabajoDigitalizacion() {
     }
 
@@ -18,7 +17,7 @@ public abstract class TrabajoDigitalizacion {
         setCodigo(codigo);
         setDescripcion(descripcion);
         this.fecha = fecha;
-        setEstado(estado);
+        this.estado = estado;
     }
 
     public int getId() {
@@ -62,9 +61,10 @@ public abstract class TrabajoDigitalizacion {
     }
 
     public void setEstado(String estado) {
-        if(estado.isEmpty())
-            throw new IllegalArgumentException("seleccione un estado");
-        this.estado = estado;
+        if("Registrado".equals(estado) || "En proceso".equals(estado) || "Listo".equals(estado) || "Cerrado".equals(estado)){
+            this.estado = estado;
+        }else
+            throw new IllegalArgumentException("estado no valido : ["+estado+"]");
     }
 
     public int getValorTotal(){

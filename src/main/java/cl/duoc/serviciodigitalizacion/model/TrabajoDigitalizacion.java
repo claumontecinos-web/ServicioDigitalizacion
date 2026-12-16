@@ -68,8 +68,8 @@ public abstract class TrabajoDigitalizacion {
     }
 
     public int getValorTotal(){
-        return calcularValor();
+        return calcularValorFinal();
     }
 
-    public abstract int calcularValor();
+    public abstract int calcularValorFinal();
 }

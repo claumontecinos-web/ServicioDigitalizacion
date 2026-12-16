@@ -72,7 +72,7 @@ public class DigitalizacionDao {
             ps.setString(4,foto.getEstado());
             ps.setString(5, foto.getResolucion());
             ps.setInt(6,foto.getCanImagenes());
-            ps.setBoolean(7,foto.esAColor());
+            ps.setBoolean(7,foto.isAColor());
             ps.setInt(8, 2);
             ps.executeUpdate();
         }
@@ -103,7 +103,7 @@ public class DigitalizacionDao {
             ps.setString(4, foto.getEstado());
             ps.setString(5, foto.getResolucion());
             ps.setInt(6, foto.getCanImagenes());
-            ps.setBoolean(7, foto.esAColor());
+            ps.setBoolean(7, foto.isAColor());
             ps.setInt(8, foto.getId());
             ps.executeUpdate();
         }

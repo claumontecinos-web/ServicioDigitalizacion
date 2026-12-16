@@ -3,7 +3,7 @@ package cl.duoc.serviciodigitalizacion.model;
 import java.time.LocalDate;
 
 
-public class Fotografia extends TrabajoDigitalizacion implements IColorable{
+public class Fotografia extends TrabajoDigitalizacion implements IValorizable{
 
     private int canImagenes;
     private String resolucion;
@@ -36,14 +36,12 @@ public class Fotografia extends TrabajoDigitalizacion implements IColorable{
         this.resolucion = resolucion;
     }
 
-    @Override
-    public boolean esAColor() {
+    public boolean isAColor() {
         return AColor;
     }
 
-    @Override
-    public void activarColor() {
-        this.AColor = true;
+    public void setAColor(boolean AColor) {
+        this.AColor = AColor;
     }
 
     @Override
@@ -56,9 +54,15 @@ public class Fotografia extends TrabajoDigitalizacion implements IColorable{
         }else if(resolucion.equals("1200")){
             total += canImagenes*800;
         }
-        if(esAColor())
+        if(isAColor())
             total += 100*canImagenes;
 
         return total;
+    }
+
+    @Override
+    public int calcularValorFinal(){
+        int valorFinal;
+        return  valorFinal = (int) (calcularValor()+IVA*calcularValor());
     }
 }

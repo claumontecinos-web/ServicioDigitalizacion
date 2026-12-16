@@ -2,7 +2,7 @@ package cl.duoc.serviciodigitalizacion.model;
 
 import java.time.LocalDate;
 
-public class DocEncuadernado extends TrabajoDigitalizacion {
+public class DocEncuadernado extends TrabajoDigitalizacion implements IValorizable{
     private int paginas;
     private String conservacion;
 
@@ -43,6 +43,11 @@ public class DocEncuadernado extends TrabajoDigitalizacion {
             total += 5000;
         }
         return total;
+    }
 
+    @Override
+    public int calcularValorFinal(){
+        int valorFinal;
+        return  valorFinal = (int) (calcularValor()+IVA*calcularValor());
     }
 }

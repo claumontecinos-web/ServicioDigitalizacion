@@ -46,4 +46,9 @@ public class Plano extends TrabajoDigitalizacion implements IValorizable{
         int valorFinal;
         return  valorFinal = (int) (calcularValor()+IVA*calcularValor());
     }
+
+    @Override
+    public  String getTipo(){
+        return "Plano";
+    };
 }

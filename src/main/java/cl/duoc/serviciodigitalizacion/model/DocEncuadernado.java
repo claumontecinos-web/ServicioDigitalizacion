@@ -50,4 +50,9 @@ public class DocEncuadernado extends TrabajoDigitalizacion implements IValorizab
         int valorFinal;
         return  valorFinal = (int) (calcularValor()+IVA*calcularValor());
     }
+
+    @Override
+    public  String getTipo(){
+        return "Documento";
+    };
 }

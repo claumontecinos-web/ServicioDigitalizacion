@@ -25,11 +25,7 @@ public class TrabajoDigitalizacionRepository {
     }
 
     public static void cargarDigitalizaciones() {
-        try {
-            listaTrabajosDigitalizacion.addAll(dao.listarTodos());
-        }catch (IllegalArgumentException e ){
-            throw new IllegalArgumentException(e.getMessage());
-        }
+        listaTrabajosDigitalizacion.addAll(dao.listarTodos());
     }
 
     public static void guardarNuevo(TrabajoDigitalizacion nuevo) throws SQLException {

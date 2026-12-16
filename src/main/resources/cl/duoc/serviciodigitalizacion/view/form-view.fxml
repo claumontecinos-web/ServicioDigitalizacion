@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="520.0" prefWidth="780.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.serviciodigitalizacion.controller.FromController">
+<BorderPane prefHeight="520.0" prefWidth="920.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.serviciodigitalizacion.controller.FromController">
     <top>
         <VBox spacing="5.0" BorderPane.alignment="CENTER">
             <padding>
@@ -42,8 +42,6 @@
                     <columnConstraints>
                         <ColumnConstraints minWidth="110.0" prefWidth="120.0" />
                         <ColumnConstraints hgrow="ALWAYS" minWidth="200.0" />
-                        <ColumnConstraints minWidth="110.0" prefWidth="120.0" />
-                        <ColumnConstraints hgrow="ALWAYS" minWidth="200.0" />
                     </columnConstraints>
                     <rowConstraints>
                         <RowConstraints />
@@ -51,17 +49,14 @@
                         <RowConstraints />
                     </rowConstraints>
                     <children>
-                        <Label text="Código:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                        <TextField fx:id="txtCodigo" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-
-                        <Label text="Fecha:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
-                        <TextField fx:id="txtFecha" promptText="Ej. AAAA-MM-DD" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                        <Label text="Fecha:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="txtFecha" promptText="Ej. AAAA-MM-DD" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
                         <Label text="Descripción:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                        <TextField fx:id="txtDescripcion" promptText="Ej. Acta fundacional 1920" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtDescripcion" promptText="Ej. Acta fundacional 1920" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
                         <Label text="Institución:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                        <ComboBox fx:id="cmbInstitucion" maxWidth="Infinity" promptText="Seleccione institución..." GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="2" />
+                        <ComboBox fx:id="cmbInstitucion" maxWidth="Infinity" promptText="Seleccione institución..." GridPane.columnIndex="1" GridPane.rowIndex="2" />
                     </children>
                 </GridPane>
 
@@ -78,7 +73,7 @@
                     </children>
                 </HBox>
 
-                <HBox spacing="30.0" VBox.vgrow="ALWAYS">
+                <HBox spacing="20.0" VBox.vgrow="ALWAYS">
                     <children>
                         <VBox fx:id="vboxDocumento" spacing="12.0" HBox.hgrow="ALWAYS">
                             <children>
@@ -89,7 +84,7 @@
                                 </Label>
                                 <GridPane hgap="10.0" vgap="12.0">
                                     <columnConstraints>
-                                        <ColumnConstraints minWidth="120.0" />
+                                        <ColumnConstraints minWidth="110.0" />
                                         <ColumnConstraints hgrow="ALWAYS" />
                                     </columnConstraints>
                                     <rowConstraints>
@@ -118,7 +113,7 @@
                                 </Label>
                                 <GridPane hgap="10.0" vgap="12.0">
                                     <columnConstraints>
-                                        <ColumnConstraints minWidth="125.0" />
+                                        <ColumnConstraints minWidth="115.0" />
                                         <ColumnConstraints hgrow="ALWAYS" />
                                     </columnConstraints>
                                     <rowConstraints>
@@ -132,9 +127,36 @@
 
                                         <Label text="Cant. Imágenes:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
                                         <TextField fx:id="txtCantidadImagenes" promptText="Ej. 15" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-
-                                        <Label text="Formato :" GridPane.columnIndex="0" GridPane.rowIndex="2" />
                                         <CheckBox fx:id="chkColor" mnemonicParsing="false" text="Digitalización a color" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                    </children>
+                                </GridPane>
+                            </children>
+                        </VBox>
+
+                        <Separator orientation="VERTICAL" />
+
+                        <VBox fx:id="vboxPlano" spacing="12.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label text="Plano">
+                                    <font>
+                                        <Font name="System Bold" size="14.0" />
+                                    </font>
+                                </Label>
+                                <GridPane hgap="10.0" vgap="12.0">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="110.0" />
+                                        <ColumnConstraints hgrow="ALWAYS" />
+                                    </columnConstraints>
+                                    <rowConstraints>
+                                        <RowConstraints />
+                                        <RowConstraints />
+                                    </rowConstraints>
+                                    <children>
+                                        <Label text="Cant. Láminas:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                        <TextField fx:id="txtCantidadLaminas" promptText="Ej. 10" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                        <Label text="Formato:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                        <ComboBox fx:id="cmbFormato" maxWidth="Infinity" promptText="Seleccione..." GridPane.columnIndex="1" GridPane.rowIndex="1" />
                                     </children>
                                 </GridPane>
                             </children>

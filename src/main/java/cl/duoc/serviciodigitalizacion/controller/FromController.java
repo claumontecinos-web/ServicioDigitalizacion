@@ -15,7 +15,6 @@ import java.time.LocalDate;
 
 public class FromController {
 
-    @FXML TextField txtCodigo;
     @FXML TextField txtDescripcion;
     @FXML TextField txtFecha;
 
@@ -28,19 +27,28 @@ public class FromController {
     @FXML TextField txtCantidadImagenes;
     @FXML CheckBox chkColor;
 
+    @FXML TextField txtCantidadLaminas;
+    @FXML ComboBox cmbFormato;
+
     @FXML Label lblMensaje;
 
     @FXML
     public void initialize(){
-        cmbTipo.getItems().addAll("Documento","Fotografia");
+        cmbTipo.getItems().addAll("Documento","Fotografia","Plano");
         cmbConservacion.getItems().addAll("Normal","Delicada");
         cmbResolucion.getItems().addAll("300","600","1200");
+        cmbFormato.getItems().addAll("A2","A1","A0");
+
 
         txtPaginas.setDisable(true);
         cmbConservacion.setDisable(true);
         cmbResolucion.setDisable(true);
         txtCantidadImagenes.setDisable(true);
         chkColor.setDisable(true);
+
+        txtCantidadLaminas.setDisable(true);
+        cmbFormato.setDisable(true);
+
         cmbTipo.setOnAction((e) -> {
             String tipo= (String) cmbTipo.getValue();
             txtPaginas.setDisable(!"Documento".equals(tipo));
@@ -49,6 +57,9 @@ public class FromController {
             cmbResolucion.setDisable(!"Fotografia".equals(tipo));
             txtCantidadImagenes.setDisable(!"Fotografia".equals(tipo));
             chkColor.setDisable(!"Fotografia".equals(tipo));
+
+            txtCantidadLaminas.setDisable(!"Plano".equals(tipo));
+            cmbFormato.setDisable(!"Plano".equals(tipo));
         });
 
 
@@ -61,12 +72,6 @@ public class FromController {
 
     @FXML
     private void guardarTrabajoDigitalizacion() throws SQLException {
-
-        String codigo=txtCodigo.getText();
-        if(codigo.trim().isEmpty()){
-            mostrarError("codigo vacio");
-            return;
-        }
         String descripcion=txtDescripcion.getText();
         if(descripcion.trim().isEmpty()){
             mostrarError("descripcion vacio");
@@ -100,7 +105,7 @@ public class FromController {
             String conservacion = (String) cmbConservacion.getValue();
 
             try {
-                DocEncuadernado doc = new DocEncuadernado(0, codigo,descripcion,fecha,estado, paginas,conservacion);
+                DocEncuadernado doc = new DocEncuadernado(0, null,descripcion,fecha,estado, paginas,conservacion);
                 TrabajoDigitalizacionRepository.guardarNuevo(doc);
             } catch ( IllegalArgumentException e) {
                 mostrarError(e.getMessage());
@@ -123,7 +128,7 @@ public class FromController {
             boolean aColor = chkColor.isSelected();
 
             try {
-                Fotografia foto = new Fotografia(0,codigo,descripcion,fecha,estado,canImagenes,resolucion,aColor);
+                Fotografia foto = new Fotografia(0,null,descripcion,fecha,estado,canImagenes,resolucion,aColor);
                 TrabajoDigitalizacionRepository.guardarNuevo(foto);
             }catch (IllegalArgumentException e){
                 mostrarError(e.getMessage());

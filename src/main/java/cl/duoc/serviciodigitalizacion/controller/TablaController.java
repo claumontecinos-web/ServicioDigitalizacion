@@ -36,16 +36,7 @@ public class TablaController {
         colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
         colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
         colValor.setCellValueFactory(new PropertyValueFactory<>("valorTotal"));
-        colTipo.setCellValueFactory(cellData -> {
-            TrabajoDigitalizacion di = cellData.getValue();
-            String tipo="";
-            if (di instanceof DocEncuadernado) {
-                tipo = "Documento encuadernado";
-            } else if (di instanceof Fotografia) {
-                tipo = "Fotografia";
-            }
-            return new SimpleStringProperty(tipo);
-        });
+        colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
 
 
         tblDigitalizacion.setItems(listaObsTrabajos);

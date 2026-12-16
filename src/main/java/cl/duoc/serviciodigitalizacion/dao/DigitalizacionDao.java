@@ -2,6 +2,7 @@ package cl.duoc.serviciodigitalizacion.dao;
 
 import cl.duoc.serviciodigitalizacion.database.DatabaseConnection;
 import cl.duoc.serviciodigitalizacion.model.DocEncuadernado;
+import cl.duoc.serviciodigitalizacion.model.Plano;
 import cl.duoc.serviciodigitalizacion.model.TrabajoDigitalizacion;
 import cl.duoc.serviciodigitalizacion.model.Fotografia;
 
@@ -37,12 +38,18 @@ public class DigitalizacionDao {
                             rs.getInt("cantidad_imagenes"),
                             rs.getString("resolucion"),
                             rs.getBoolean("color")));
+                }else if(tipo == 3){
+                    listaTrabajos.add(new Plano(rs.getInt("id"),
+                            rs.getString("codigo"),
+                            rs.getString("descripcion"),
+                            rs.getDate("fecha").toLocalDate(),
+                            rs.getString("estado"),
+                            rs.getInt("cantidad_laminas"),
+                            rs.getString("formato")));
                 }
             }
         } catch (SQLException e) {
             throw new IllegalArgumentException("Error al listar los trabajos desde la base de datos");
-        }catch (IllegalArgumentException e){
-            throw new IllegalArgumentException("al cargar el dao : "+e.getMessage());
         }
         return listaTrabajos;
     }

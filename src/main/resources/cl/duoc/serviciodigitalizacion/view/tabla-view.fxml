@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="500.0" prefWidth="780.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.serviciodigitalizacion.controller.TablaController">
+<BorderPane prefHeight="520.0" prefWidth="920.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.serviciodigitalizacion.controller.TablaController">
     <top>
         <VBox spacing="10.0" BorderPane.alignment="CENTER">
             <padding>

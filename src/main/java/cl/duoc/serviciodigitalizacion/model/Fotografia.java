@@ -65,4 +65,9 @@ public class Fotografia extends TrabajoDigitalizacion implements IValorizable{
         int valorFinal;
         return  valorFinal = (int) (calcularValor()+IVA*calcularValor());
     }
+
+    @Override
+    public  String getTipo(){
+        return "Fotografia";
+    };
 }

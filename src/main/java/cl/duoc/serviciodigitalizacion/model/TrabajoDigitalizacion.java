@@ -33,8 +33,6 @@ public abstract class TrabajoDigitalizacion {
     }
 
     public void setCodigo(String codigo) {
-        if(codigo.trim().isEmpty())
-            throw new IllegalArgumentException("el codigo no puede estar vacio");
         this.codigo = codigo;
     }
 
@@ -72,4 +70,12 @@ public abstract class TrabajoDigitalizacion {
     }
 
     public abstract int calcularValorFinal();
+
+    public void generarCodigo(){
+        if(codigo == null && id > 0){
+            codigo = String.format("DIG-%03d",id);
+        }
+    }
+
+    public abstract String getTipo();
 }

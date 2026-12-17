@@ -68,7 +68,7 @@ public class DigitalizacionDao {
             ps.setString(6,doc.getConservacion());
             ps.setInt(7, 1);
             ps.executeUpdate();
-        }   else if (digi instanceof Fotografia ){
+        }else if (digi instanceof Fotografia ){
             Fotografia foto = (Fotografia) digi;
             String sql = "INSERT INTO servicio(codigo, descripcion, fecha,estado,resolucion,cantidad_imagenes,color,id_tipo) VALUES (?,?,?,?,?,?,?,?)";
             Connection con = DatabaseConnection.getConnection();
@@ -82,12 +82,26 @@ public class DigitalizacionDao {
             ps.setBoolean(7,foto.isAColor());
             ps.setInt(8, 2);
             ps.executeUpdate();
+        }else if (digi instanceof Plano ){
+            Plano plano = (Plano) digi;
+            String sql = "INSERT INTO servicio(codigo, descripcion, fecha,estado,cantidad_laminas,formato,id_tipo) VALUES (?,?,?,?,?,?,?)";
+            Connection con = DatabaseConnection.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql);
+            ps.setString(1, plano.getCodigo());
+            ps.setString(2, plano.getDescripcion());
+            ps.setDate(3, Date.valueOf(plano.getFecha()));
+            ps.setString(4,plano.getEstado());
+            ps.setInt(5, plano.getCantLaminas());
+            ps.setString(6,plano.getFormato());
+            ps.setInt(7, 3);
+            ps.executeUpdate();
         }
     }
 
     public void actualizar(TrabajoDigitalizacion digitalizacion) throws SQLException {
         if (digitalizacion instanceof DocEncuadernado) {
             DocEncuadernado doc=(DocEncuadernado) digitalizacion;
+            System.out.println(doc.getId());
             String sql = "UPDATE servicio SET codigo=?, descripcion=?, fecha=?,estado=?,paginas=?,conservacion=?,id_tipo=1 WHERE id=?";
             Connection con = DatabaseConnection.getConnection();
             PreparedStatement ps = con.prepareStatement(sql);
@@ -99,9 +113,10 @@ public class DigitalizacionDao {
             ps.setString(6,doc.getConservacion());
             ps.setInt(7,doc.getId());
             ps.executeUpdate();
-        }   else if (digitalizacion instanceof Fotografia) {
+        }else if (digitalizacion instanceof Fotografia) {
             Fotografia foto = (Fotografia) digitalizacion;
-            String sql = "UPDATE servicio SET codigo=?, descripcion=?, fecha=?,estado=?,paginas=?,conservacion=?,color=?,id_tipo=2 WHERE id=?";
+            System.out.println(foto.getId());
+            String sql = "UPDATE servicio SET codigo=?, descripcion=?, fecha=?,estado=?,resolucion=?,cantidad_imagenes=?,color=?,id_tipo=2 WHERE id=?";
             Connection con = DatabaseConnection.getConnection();
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, foto.getCodigo());
@@ -112,6 +127,20 @@ public class DigitalizacionDao {
             ps.setInt(6, foto.getCanImagenes());
             ps.setBoolean(7, foto.isAColor());
             ps.setInt(8, foto.getId());
+            ps.executeUpdate();
+        }else if(digitalizacion instanceof Plano){
+            Plano plano = (Plano) digitalizacion;
+            System.out.println(plano.getId());
+            String sql = "UPDATE servicio SET codigo=?, descripcion=?, fecha=?,estado=?,cantidad_laminas=?,formato=?,id_tipo=3 WHERE id=?";
+            Connection con = DatabaseConnection.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql);
+            ps.setString(1, plano.getCodigo());
+            ps.setString(2, plano.getDescripcion());
+            ps.setDate(3, Date.valueOf(plano.getFecha()));
+            ps.setString(4, plano.getEstado());
+            ps.setInt(5, plano.getCantLaminas());
+            ps.setString(6, plano.getFormato());
+            ps.setInt(7, plano.getId());
             ps.executeUpdate();
         }
     }

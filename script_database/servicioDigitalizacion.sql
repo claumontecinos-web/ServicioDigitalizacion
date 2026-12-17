@@ -49,10 +49,10 @@ INSERT INTO institucion (nombre) VALUES
 
 -- 5. Poblar tabla servicio
 INSERT INTO servicio (codigo, descripcion, fecha, paginas, conservacion, resolucion, color, cantidad_imagenes, cantidad_laminas, formato, estado, id_tipo, id_institucion) VALUES
-    (NULL, 'Expedientes académicos históricos 2025', '2026-12-01', 150, 'Normal', NULL, NULL, NULL, NULL, NULL, 'Registrado', 1, 1),
-    (NULL, 'Actas fundacionales deterioradas siglo XX', '2026-12-03', 320, 'Delicado', NULL, NULL, NULL, NULL, NULL, 'En Proceso', 1, 2),
-    (NULL, 'Retratos de fundadores siglo XIX', '2026-12-05', NULL, NULL, '1200', FALSE, 25, NULL, NULL, 'Listo', 2, 4),
-    (NULL, 'Inauguración escuela central y archivos gráficos', '2026-12-08', NULL, NULL, '600', TRUE, 18, NULL, NULL, 'Cerrado', 2, 3),
-    (NULL, 'Decretos ministeriales encuadernados', '2026-12-10', 210, 'Normal', NULL, NULL, NULL, NULL, NULL, 'Registrado', 1, 1),
-    (NULL, 'Planos arquitectónicos campus central', '2026-12-12', NULL, NULL, NULL, NULL, NULL, 12, 'A0', 'Registrado', 3, 2),
-    (NULL, 'Planos redes eléctricas edificio norte', '2026-12-14', NULL, NULL, NULL, NULL, NULL, 8, 'A1', 'En Proceso', 3, 3);
+    ('DIG-001', 'Expedientes académicos históricos 2025', '2026-12-01', 150, 'Normal', NULL, NULL, NULL, NULL, NULL, 'Registrado', 1, 1),
+    ('DIG-002', 'Actas fundacionales deterioradas siglo XX', '2026-12-03', 320, 'Delicada', NULL, NULL, NULL, NULL, NULL, 'En Proceso', 1, 2),
+    ('DIG-003', 'Retratos de fundadores siglo XIX', '2026-12-05', NULL, NULL, '1200', FALSE, 25, NULL, NULL, 'Listo', 2, 4),
+    ('DIG-004', 'Inauguración escuela central y archivos gráficos', '2026-12-08', NULL, NULL, '600', TRUE, 18, NULL, NULL, 'Cerrado', 2, 3),
+    ('DIG-005', 'Decretos ministeriales encuadernados', '2026-12-10', 210, 'Normal', NULL, NULL, NULL, NULL, NULL, 'Registrado', 1, 1),
+    ('DIG-006', 'Planos arquitectónicos campus central', '2026-12-12', NULL, NULL, NULL, NULL, NULL, 12, 'A0', 'Registrado', 3, 2),
+    ('DIG-007', 'Planos redes eléctricas edificio norte', '2026-12-14', NULL, NULL, NULL, NULL, NULL, 8, 'A1', 'En Proceso', 3, 3);

@@ -19,8 +19,9 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import java.sql.SQLException;
 
 public class TablaController {
-    @FXML
-    private TableView<TrabajoDigitalizacion> tblDigitalizacion;
+
+
+    @FXML private TableView<TrabajoDigitalizacion> tblTrabajosDigitalizacion;
     @FXML private TableColumn<TrabajoDigitalizacion, String> colCodigo;
     @FXML private TableColumn<TrabajoDigitalizacion, String> colTipo;
     @FXML private TableColumn<TrabajoDigitalizacion, String> colInstitucion;
@@ -39,13 +40,13 @@ public class TablaController {
         colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
 
 
-        tblDigitalizacion.setItems(listaObsTrabajos);
+        tblTrabajosDigitalizacion.setItems(listaObsTrabajos);
         cargarTrabajos();
     }
 
     @FXML
     private void eliminarTrabajo(){
-        TrabajoDigitalizacion seleccionado = tblDigitalizacion.getSelectionModel().getSelectedItem();
+        TrabajoDigitalizacion seleccionado = tblTrabajosDigitalizacion.getSelectionModel().getSelectedItem();
         if (seleccionado == null) {
             Alert alerta = new Alert(Alert.AlertType.INFORMATION);
             alerta.setTitle("Selecciona un trabajo");
@@ -68,29 +69,42 @@ public class TablaController {
 
     @FXML
     private void abrirFormulario() {
+        TrabajoDigitalizacionRepository.setSeleccionado(null);
         App.showView("form-view.fxml", "Registrar Trabajo");
     }
 
     @FXML
+    private void actualizarTrabajo(){
+        TrabajoDigitalizacion seleccionado = tblTrabajosDigitalizacion.getSelectionModel().getSelectedItem();
+        if(seleccionado == null){
+            mostrarError("seleccione un trabajo a actualizar");
+            return;
+        }
+        TrabajoDigitalizacionRepository.setSeleccionado(seleccionado);
+
+        App.showView("form-view.fxml", "Actualizando ");
+    }
+
+    @FXML
     private void cambiarEstado(){
-        TrabajoDigitalizacion seleccionado = tblDigitalizacion.getSelectionModel().getSelectedItem();
+        TrabajoDigitalizacion seleccionado = tblTrabajosDigitalizacion.getSelectionModel().getSelectedItem();
 
         if(seleccionado == null){
-            mostrarError("seleccione un trabajo");
+            mostrarError("seleccione un trabajo de digitalizacion");
             return;
         }
 
-        if(seleccionado.getEstado().equals("Registrado")){
+        if(seleccionado.getEstado().equalsIgnoreCase("Registrado")){
             seleccionado.setEstado("En proceso");
-        }else if (seleccionado.getEstado().equals("En proceso")) {
+        }else if (seleccionado.getEstado().equalsIgnoreCase("En proceso")) {
             seleccionado.setEstado("Listo");
-        }else if (seleccionado.getEstado().equals("Listo")){
+        }else if (seleccionado.getEstado().equalsIgnoreCase("Listo")){
             seleccionado.setEstado("Cerrado");
-        }else if(seleccionado.getEstado().equals("Cerrado")){
+        }else if(seleccionado.getEstado().equalsIgnoreCase("Cerrado")){
             mostrarError("Servicio ya cerrado");
         }
         try {
-            TrabajoDigitalizacionRepository.actualizarDigitalizacion(seleccionado);
+            TrabajoDigitalizacionRepository.actualizarTrabajo(seleccionado);
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

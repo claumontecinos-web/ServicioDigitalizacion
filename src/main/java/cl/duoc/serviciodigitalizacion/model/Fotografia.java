@@ -23,7 +23,7 @@ public class Fotografia extends TrabajoDigitalizacion implements IValorizable{
 
     public void setCanImagenes(int canImagenes) {
         if(canImagenes < 1 || canImagenes > 500){
-            throw new IllegalArgumentException("la cantidad de imagenes debe ser de 1 a 500");
+            throw new IllegalArgumentException("la cantidad de imagenes debe ser un numero entero de 1 a 500");
         }
         this.canImagenes = canImagenes;
     }
@@ -33,7 +33,10 @@ public class Fotografia extends TrabajoDigitalizacion implements IValorizable{
     }
 
     public void setResolucion(String resolucion) {
-        this.resolucion = resolucion;
+        if(resolucion.equals("300") || resolucion.equals("600") || resolucion.equals("1200")){
+            this.resolucion = resolucion;
+        }
+        throw new IllegalArgumentException("resolucion no valida");
     }
 
     public boolean isAColor() {
@@ -62,8 +65,7 @@ public class Fotografia extends TrabajoDigitalizacion implements IValorizable{
 
     @Override
     public int calcularValorFinal(){
-        int valorFinal;
-        return  valorFinal = (int) (calcularValor()+IVA*calcularValor());
+        return  (int) (calcularValor()+IVA*calcularValor());
     }
 
     @Override

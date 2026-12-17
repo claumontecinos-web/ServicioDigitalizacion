@@ -30,7 +30,7 @@ public class DocEncuadernado extends TrabajoDigitalizacion implements IValorizab
     }
 
     public void setConservacion(String conservacion) {
-        if(conservacion.equals("Normal") || conservacion.equals("Delicado"))
+        if(conservacion.equals("Normal") || conservacion.equals("Delicada"))
             this.conservacion = conservacion;
         else
             throw new IllegalArgumentException("conservacion no valido");
@@ -47,8 +47,8 @@ public class DocEncuadernado extends TrabajoDigitalizacion implements IValorizab
 
     @Override
     public int calcularValorFinal(){
-        int valorFinal;
-        return  valorFinal = (int) (calcularValor()+IVA*calcularValor());
+
+        return (int) (calcularValor()+IVA*calcularValor());
     }
 
     @Override

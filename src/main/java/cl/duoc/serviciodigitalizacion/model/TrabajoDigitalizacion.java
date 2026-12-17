@@ -14,10 +14,10 @@ public abstract class TrabajoDigitalizacion {
 
     public TrabajoDigitalizacion(int id, String codigo, String descripcion, LocalDate fecha, String estado) {
         this.id = id;
-        setCodigo(codigo);
-        setDescripcion(descripcion);
+        this.codigo = codigo;
+        this.descripcion = descripcion;
         this.fecha = fecha;
-        this.estado = estado;
+        setEstado(estado);
     }
 
     public int getId() {
@@ -59,7 +59,7 @@ public abstract class TrabajoDigitalizacion {
     }
 
     public void setEstado(String estado) {
-        if("Registrado".equals(estado) || "En proceso".equals(estado) || "Listo".equals(estado) || "Cerrado".equals(estado)){
+        if("Registrado".equalsIgnoreCase(estado) || "En proceso".equalsIgnoreCase(estado) || "Listo".equalsIgnoreCase(estado) || "Cerrado".equalsIgnoreCase(estado)){
             this.estado = estado;
         }else
             throw new IllegalArgumentException("estado no valido : ["+estado+"]");
@@ -70,12 +70,6 @@ public abstract class TrabajoDigitalizacion {
     }
 
     public abstract int calcularValorFinal();
-
-    public void generarCodigo(){
-        if(codigo == null && id > 0){
-            codigo = String.format("DIG-%03d",id);
-        }
-    }
 
     public abstract String getTipo();
 }

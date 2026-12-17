@@ -42,6 +42,8 @@
                     <columnConstraints>
                         <ColumnConstraints minWidth="110.0" prefWidth="120.0" />
                         <ColumnConstraints hgrow="ALWAYS" minWidth="200.0" />
+                        <ColumnConstraints minWidth="110.0" prefWidth="120.0" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="200.0" />
                     </columnConstraints>
                     <rowConstraints>
                         <RowConstraints />
@@ -49,14 +51,17 @@
                         <RowConstraints />
                     </rowConstraints>
                     <children>
-                        <Label text="Fecha:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                        <TextField fx:id="txtFecha" promptText="Ej. AAAA-MM-DD" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <Label text="Código:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="txtCodigo" promptText="Ej. DIG-001" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                        <Label text="Fecha:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                        <TextField fx:id="txtFecha" promptText="Ej. AAAA-MM-DD" GridPane.columnIndex="3" GridPane.rowIndex="0" />
 
                         <Label text="Descripción:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                        <TextField fx:id="txtDescripcion" promptText="Ej. Acta fundacional 1920" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtDescripcion" promptText="Ej. Acta fundacional 1920" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="1" />
 
                         <Label text="Institución:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                        <ComboBox fx:id="cmbInstitucion" maxWidth="Infinity" promptText="Seleccione institución..." GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <ComboBox fx:id="cmbInstitucion" maxWidth="Infinity" promptText="Seleccione institución..." GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="2" />
                     </children>
                 </GridPane>
 

@@ -41,10 +41,10 @@ public class Plano extends TrabajoDigitalizacion implements IValorizable{
         }
         return total;
     }
+
     @Override
     public int calcularValorFinal(){
-        int valorFinal;
-        return  valorFinal = (int) (calcularValor()+IVA*calcularValor());
+        return  (int) (calcularValor()+IVA*calcularValor());
     }
 
     @Override

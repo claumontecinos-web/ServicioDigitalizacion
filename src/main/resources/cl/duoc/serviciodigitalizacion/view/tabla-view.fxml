@@ -26,9 +26,9 @@
                 <HBox alignment="CENTER_LEFT" spacing="10.0">
                     <children>
                         <Label text="Buscar por Institución:" />
-                        <TextField fx:id="txtBuscarInstitucion" prefWidth="250.0" promptText="Ej: Ministerio de Educación" />
-                        <Button mnemonicParsing="false" text="Buscar" />
-                        <Button mnemonicParsing="false" text="Ver Todos" />
+                        <TextField fx:id="txtBuscarInstitucion" prefWidth="250.0" promptText="Ingrese una institución..." />
+                        <Button mnemonicParsing="false" onAction="#buscarInstitucion" text="Buscar" />
+                        <Button mnemonicParsing="false" onAction="#verTodos" text="Ver Todos" />
                     </children>
                 </HBox>
             </children>
@@ -37,11 +37,12 @@
     <center>
         <TableView fx:id="tblTrabajosDigitalizacion" BorderPane.alignment="CENTER">
             <columns>
+                <TableColumn fx:id="colId" prefWidth="60.0" text="ID" />
                 <TableColumn fx:id="colCodigo" prefWidth="100.0" text="Código" />
                 <TableColumn fx:id="colTipo" prefWidth="140.0" text="Tipo" />
                 <TableColumn fx:id="colInstitucion" prefWidth="240.0" text="Institución" />
                 <TableColumn fx:id="colEstado" prefWidth="130.0" text="Estado" />
-                <TableColumn fx:id="colValor" prefWidth="125.0" text="Valor" />
+                <TableColumn fx:id="colPrecio" prefWidth="125.0" text="Precio" />
             </columns>
             <BorderPane.margin>
                 <Insets left="20.0" right="20.0" />

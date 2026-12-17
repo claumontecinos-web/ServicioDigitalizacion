@@ -8,16 +8,18 @@ public abstract class TrabajoDigitalizacion {
     private String descripcion;
     private LocalDate fecha;
     private String estado;
+    private String nombreInstitucion;
 
     public TrabajoDigitalizacion() {
     }
 
-    public TrabajoDigitalizacion(int id, String codigo, String descripcion, LocalDate fecha, String estado) {
+    public TrabajoDigitalizacion(int id, String codigo, String descripcion, LocalDate fecha, String estado, String nombreInstitucion) {
         this.id = id;
         this.codigo = codigo;
         this.descripcion = descripcion;
         this.fecha = fecha;
         setEstado(estado);
+        this.nombreInstitucion = nombreInstitucion;
     }
 
     public int getId() {
@@ -65,11 +67,19 @@ public abstract class TrabajoDigitalizacion {
             throw new IllegalArgumentException("estado no valido : ["+estado+"]");
     }
 
-    public int getValorTotal(){
-        return calcularValorFinal();
+    public String getNombreInstitucion() {
+        return nombreInstitucion;
     }
 
-    public abstract int calcularValorFinal();
+    public void setNombreInstitucion(String nombreInstitucion) {
+        this.nombreInstitucion = nombreInstitucion;
+    }
+
+    public int getPrecioFinal(){
+        return calcularPrecioFinal();
+    }
+
+    public abstract int calcularPrecioFinal();
 
     public abstract String getTipo();
 }

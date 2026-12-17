@@ -10,10 +10,10 @@ public class Plano extends TrabajoDigitalizacion implements IValorizable{
     public Plano() {
     }
 
-    public Plano(int id, String codigo, String descripcion, LocalDate fecha, String estado, int cantLaminas, String formato) {
-        super(id, codigo, descripcion, fecha, estado);
-        this.cantLaminas = cantLaminas;
-        this.formato = formato;
+    public Plano(int id, String codigo, String descripcion, LocalDate fecha, String estado, String nombreInstitucion, int cantLaminas, String formato) {
+        super(id, codigo, descripcion, fecha, estado, nombreInstitucion);
+        setCantLaminas(cantLaminas);
+        setFormato(formato);
     }
 
     public int getCantLaminas() {
@@ -21,32 +21,39 @@ public class Plano extends TrabajoDigitalizacion implements IValorizable{
     }
 
     public void setCantLaminas(int cantLaminas) {
-        this.cantLaminas = cantLaminas;
+        if(cantLaminas < 0 || cantLaminas >500){
+            throw new IllegalArgumentException("la cantida de laminas debe ser de 1 a 500");
+        }else
+            this.cantLaminas = cantLaminas;
     }
 
     public String getFormato() {
         return formato;
     }
 
-    public void setFormato(String formato) {
-        this.formato = formato;
+    public void setFormato(String  formato) {
+        if(formato.equals("A2") || formato.equals("A1") || formato.equals("A0")){
+            this.formato = formato;
+        }else
+            throw new IllegalArgumentException("formato no valido");
+
     }
 
     @Override
     public int calcularValor(){
         int total = 0;
-        if(formato.equals("A2")){
+        if(formato.equalsIgnoreCase("A2")){
             total += cantLaminas*3000;
-        }else if (formato.equals("A1")){
+        }else if (formato.equalsIgnoreCase("A1")){
             total += cantLaminas*4500;
-        } else if (formato.equals("A0")) {
+        } else if (formato.equalsIgnoreCase("A0")) {
             total += cantLaminas*6000;
         }
         return total;
     }
 
     @Override
-    public int calcularValorFinal(){
+    public int calcularPrecioFinal(){
         return  (int) (calcularValor()+IVA*calcularValor());
     }
 

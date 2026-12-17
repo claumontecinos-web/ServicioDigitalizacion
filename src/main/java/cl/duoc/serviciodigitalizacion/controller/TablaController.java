@@ -11,10 +11,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 
-import javafx.scene.control.Alert;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.sql.SQLException;
@@ -23,26 +20,31 @@ public class TablaController {
 
 
     @FXML private TableView<TrabajoDigitalizacion> tblTrabajosDigitalizacion;
+    @FXML private TableColumn<TrabajoDigitalizacion, String> colId;
     @FXML private TableColumn<TrabajoDigitalizacion, String> colCodigo;
     @FXML private TableColumn<TrabajoDigitalizacion, String> colTipo;
     @FXML private TableColumn<TrabajoDigitalizacion, String> colInstitucion;
     @FXML private TableColumn<TrabajoDigitalizacion, String> colEstado;
-    @FXML private TableColumn<TrabajoDigitalizacion, String> colValor;
+    @FXML private TableColumn<TrabajoDigitalizacion, String> colPrecio;
 
     @FXML private Label lblEstado;
 
-    private final ObservableList<TrabajoDigitalizacion> listaObsTrabajos = FXCollections.observableArrayList();
+    @FXML private TextField txtBuscarInstitucion;
+
+    private ObservableList<TrabajoDigitalizacion> listaObsTrabajos = FXCollections.observableArrayList();
 
     @FXML
     public void initialize() {
+        colId.setCellValueFactory(new PropertyValueFactory<>("id"));
         colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
         colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
-        colValor.setCellValueFactory(new PropertyValueFactory<>("valorTotal"));
+        colPrecio.setCellValueFactory(new PropertyValueFactory<>("PrecioFinal"));
         colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
-
+        colInstitucion.setCellValueFactory(new PropertyValueFactory<>("nombreInstitucion"));
 
         tblTrabajosDigitalizacion.setItems(listaObsTrabajos);
         cargarTrabajos();
+
     }
 
     @FXML
@@ -62,7 +64,6 @@ public class TablaController {
 
     public void cargarTrabajos()  {
         try {
-
             listaObsTrabajos.setAll(TrabajoDigitalizacionRepository.getTrabajosDigitalizacion());
         } catch (PersistenciaException e) {
             mostrarError(e.getMessage());
@@ -103,19 +104,36 @@ public class TablaController {
         }else if (seleccionado.getEstado().equalsIgnoreCase("Listo")){
             seleccionado.setEstado("Cerrado");
         }else if(seleccionado.getEstado().equalsIgnoreCase("Cerrado")){
-            mostrarError("Servicio ya cerrado");
+            mostrarError("Trabajo ya cerrado");
         }
         try {
             TrabajoDigitalizacionRepository.actualizarTrabajo(seleccionado);
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
+        } catch (PersistenciaException e) {
+            mostrarError(e.getMessage());
         }
         cargarTrabajos();
     }
 
+    @FXML
+    private void buscarInstitucion(){
+        String nombre = txtBuscarInstitucion.getText();
+        try {
+            listaObsTrabajos.setAll(TrabajoDigitalizacionRepository.buscarPorInstitucion(nombre));
+        }catch (IllegalArgumentException e){
+            mostrarError(e.getMessage());
+        }
+
+    }
+
+    @FXML
+    private void verTodos(){
+        cargarTrabajos();
+    }
 
     private void mostrarError( String mensaje ) {
         lblEstado.setText("Se produjo un error : "+ mensaje);
     }
+
+
 }
 

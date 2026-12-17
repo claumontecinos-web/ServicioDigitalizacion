@@ -14,10 +14,10 @@ public class Fotografia extends TrabajoDigitalizacion implements IValorizable{
     public Fotografia() {
     }
 
-    public Fotografia(int id, String codigo, String descripcion, LocalDate fecha, String estado, int canImagenes, String resolucion, boolean AColor) {
-        super(id, codigo, descripcion, fecha, estado);
-        setCanImagenes(canImagenes);
-        setResolucion(resolucion);
+    public Fotografia(int id, String codigo, String descripcion, LocalDate fecha, String estado, String nombreInstitucion, int canImagenes, String resolucion, boolean AColor) {
+        super(id, codigo, descripcion, fecha, estado, nombreInstitucion);
+        this.canImagenes = canImagenes;
+        this.resolucion = resolucion;
         this.AColor = AColor;
     }
 
@@ -68,7 +68,7 @@ public class Fotografia extends TrabajoDigitalizacion implements IValorizable{
     }
 
     @Override
-    public int calcularValorFinal(){
+    public int calcularPrecioFinal(){
         return  (int) round((calcularValor()+IVA*calcularValor()));
     }
 

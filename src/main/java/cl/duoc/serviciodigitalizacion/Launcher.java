@@ -7,6 +7,7 @@ public class Launcher extends Application{
 
     @Override
     public void start(Stage stage) {
+
         App.setStage(stage);
         App.showView("tabla-view.fxml", "Trabajos registrados");
     }

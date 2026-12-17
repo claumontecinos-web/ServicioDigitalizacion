@@ -6,8 +6,8 @@ public class DocEncuadernado extends TrabajoDigitalizacion implements IValorizab
     private int paginas;
     private String conservacion;
 
-    public DocEncuadernado(int id, String codigo, String descripcion, LocalDate fecha, String estado, int paginas, String conservacion) {
-        super(id, codigo, descripcion, fecha, estado);
+    public DocEncuadernado(int id, String codigo, String descripcion, LocalDate fecha, String estado, String nombreInstitucion, int paginas, String conservacion) {
+        super(id, codigo, descripcion, fecha, estado, nombreInstitucion);
         setPaginas(paginas);
         setConservacion(conservacion);
     }
@@ -30,7 +30,7 @@ public class DocEncuadernado extends TrabajoDigitalizacion implements IValorizab
     }
 
     public void setConservacion(String conservacion) {
-        if(conservacion.equals("Normal") || conservacion.equals("Delicada"))
+        if(conservacion.equalsIgnoreCase("Normal") || conservacion.equalsIgnoreCase("Delicada"))
             this.conservacion = conservacion;
         else
             throw new IllegalArgumentException("conservacion no valido");
@@ -39,15 +39,14 @@ public class DocEncuadernado extends TrabajoDigitalizacion implements IValorizab
     public int calcularValor(){
         int total = 0;
         total += paginas*150;
-        if(conservacion.equals("Delicada")){
+        if(conservacion.equalsIgnoreCase("Delicada")){
             total += 5000;
         }
         return total;
     }
 
     @Override
-    public int calcularValorFinal(){
-
+    public int calcularPrecioFinal(){
         return (int) (calcularValor()+IVA*calcularValor());
     }
 

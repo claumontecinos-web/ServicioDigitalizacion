@@ -1,11 +1,8 @@
 package cl.duoc.serviciodigitalizacion.repository;
 
-import cl.duoc.serviciodigitalizacion.dao.DigitalizacionDao;
+import cl.duoc.serviciodigitalizacion.dao.DigitalizacionDaoImp;
 import cl.duoc.serviciodigitalizacion.dao.PersistenciaException;
-import cl.duoc.serviciodigitalizacion.model.Plano;
-import cl.duoc.serviciodigitalizacion.model.TrabajoDigitalizacion;
-import cl.duoc.serviciodigitalizacion.model.DocEncuadernado;
-import cl.duoc.serviciodigitalizacion.model.Fotografia;
+import cl.duoc.serviciodigitalizacion.model.*;
 
 
 import java.sql.SQLException;
@@ -13,26 +10,27 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class TrabajoDigitalizacionRepository {
-    private static final DigitalizacionDao dao = new DigitalizacionDao();
+    private static final DigitalizacionDaoImp dao = new DigitalizacionDaoImp();
+
     private static final List<TrabajoDigitalizacion> listaTrabajosDigitalizacion = new ArrayList<>();
 
     private static TrabajoDigitalizacion seleccionado ;
 
     public TrabajoDigitalizacionRepository() {
     }
-
     public static List<TrabajoDigitalizacion> getTrabajosDigitalizacion() throws PersistenciaException{
-
-        listaTrabajosDigitalizacion.clear();
-        cargarDigitalizaciones();
+        cargarDigitalizacionesBD();
         return listaTrabajosDigitalizacion;
     }
 
-    public static void cargarDigitalizaciones() throws PersistenciaException {
+    public static void cargarDigitalizacionesBD() throws PersistenciaException {
+        listaTrabajosDigitalizacion.clear();
         listaTrabajosDigitalizacion.addAll(dao.listarTodos());
     }
 
-    public static void guardarNuevoTrabajo(TrabajoDigitalizacion nuevo) throws SQLException {
+    public static void guardarNuevoTrabajo(TrabajoDigitalizacion nuevo) throws PersistenciaException {
+        String institucionNuevo = nuevo.getNombreInstitucion();
+
         int docCon = 0;
         int fotoCon = 0;
         int plaCon = 0;
@@ -55,6 +53,16 @@ public class TrabajoDigitalizacionRepository {
             }
         }
 
+        for(TrabajoDigitalizacion dig : listaTrabajosDigitalizacion){
+            if(dig.getNombreInstitucion().equalsIgnoreCase(institucionNuevo)){
+                instCon += 1;
+            }
+        }
+
+        if(instCon >= 5){
+            throw new IllegalArgumentException("numero maximo de registros por institucion alcanzado");
+        }
+
         if(nuevo instanceof DocEncuadernado)
             if(docCon >= 8)
                 throw new IllegalArgumentException("solo se pueden tener hasta 8 trabajos de documentos registrados activos");
@@ -69,8 +77,23 @@ public class TrabajoDigitalizacionRepository {
         dao.insertar(nuevo);
     }
 
-    public static void actualizarTrabajo(TrabajoDigitalizacion actualizado) throws SQLException {
+    public static void actualizarTrabajo(TrabajoDigitalizacion actualizado) throws PersistenciaException {
         dao.actualizar(actualizado);
+    }
+
+    public static void eliminar(TrabajoDigitalizacion selecionado){dao.eliminar(selecionado.getId());}
+
+    public static List<TrabajoDigitalizacion> buscarPorInstitucion(String institucion){
+        List<TrabajoDigitalizacion> encontrados = new ArrayList<>();
+        for(TrabajoDigitalizacion dig: listaTrabajosDigitalizacion){
+            if(dig.getNombreInstitucion().equalsIgnoreCase(institucion)){
+                encontrados.add(dig);
+            }
+        }
+        if (encontrados.isEmpty()){
+            throw new IllegalArgumentException("no se encontraron instituciones ");
+        }
+        return encontrados;
     }
 
     public static TrabajoDigitalizacion getSeleccionado() {
@@ -81,7 +104,4 @@ public class TrabajoDigitalizacionRepository {
         TrabajoDigitalizacionRepository.seleccionado = seleccionado;
     }
 
-    public static void eliminar(TrabajoDigitalizacion selecionado){
-        dao.eliminar(selecionado.getId());
-    }
 }

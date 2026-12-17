@@ -3,19 +3,20 @@ CREATE DATABASE digitalizacion;
 USE digitalizacion;
 
 
--- 1. Crear tabla tipo
+
 CREATE TABLE tipo (
       id INT AUTO_INCREMENT PRIMARY KEY,
       nombre VARCHAR(100) NOT NULL
 );
 
--- 2. Crear tabla institucion
+
 CREATE TABLE institucion (
-     id INT AUTO_INCREMENT PRIMARY KEY,
-     nombre VARCHAR(150) NOT NULL
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    codigo VARCHAR (150) NOT NULL ,
+    nombre VARCHAR(150) NOT NULL
 );
 
--- 3. Crear tabla servicio (referencia a tipo e institucion)
+
 CREATE TABLE servicio (
     id INT AUTO_INCREMENT PRIMARY KEY,
     codigo VARCHAR(50),
@@ -30,9 +31,8 @@ CREATE TABLE servicio (
     cantidad_laminas INT NULL,
     formato VARCHAR(10) NULL,
     id_tipo INT,
-    id_institucion INT,
-    FOREIGN KEY (id_tipo) REFERENCES tipo(id),
-    FOREIGN KEY (id_institucion) REFERENCES institucion(id)
+    nombre_institucion VARCHAR(150),
+    FOREIGN KEY (id_tipo) REFERENCES tipo(id)
 );
 
 -- 4. Poblar tablas maestras
@@ -47,18 +47,10 @@ INSERT INTO institucion (nombre) VALUES
     ('Biblioteca Nacional'),
     ('Museo Histórico Nacional');
 
--- 5. Poblar tabla servicio
-INSERT INTO servicio (codigo,descripcion,fecha,paginas,conservacion,resolucion,color,cantidad_imagenes,cantidad_laminas,formato,estado,id_tipo,id_institucion)
-VALUES
--- Documento Encuadernado (id_tipo = 1)
-('DIG-001', 'Expedientes académicos históricos 2025', '2026-12-01', 150, 'Normal', NULL, NULL, NULL, NULL, NULL, 'Registrado', 1, 1),
-('DIG-002', 'Actas fundacionales deterioradas siglo XX', '2026-12-03', 320, 'Delicada', NULL, NULL, NULL, NULL, NULL, 'En Proceso', 1, 2),
-('DIG-005', 'Decretos ministeriales encuadernados', '2026-12-10', 210, 'Normal', NULL, NULL, NULL, NULL, NULL, 'Registrado', 1, 1),
 
--- Fotografía (id_tipo = 2)
-('DIG-003', 'Retratos de fundadores siglo XIX', '2026-12-05', NULL, NULL, '1200', FALSE, 25, NULL, NULL, 'Listo', 2, 4),
-('DIG-004', 'Inauguración escuela central y archivos gráficos', '2026-12-08', NULL, NULL, '600', TRUE, 18, NULL, NULL, 'Cerrado', 2, 3),
-
--- Plano (id_tipo = 3)
-('DIG-006', 'Planos arquitectónicos campus central', '2026-12-12', NULL, NULL, NULL, NULL, NULL, 12, 'A0', 'Registrado', 3, 2),
-('DIG-007', 'Planos redes eléctricas edificio norte', '2026-12-14', NULL, NULL, NULL, NULL, NULL, 8, 'A1', 'En Proceso', 3, 3);
+INSERT INTO servicio (codigo, descripcion, fecha, estado, paginas, conservacion, resolucion, color, cantidad_imagenes, cantidad_laminas, formato, id_tipo, nombre_institucion) VALUES
+    ('DIG-0001', 'Acta fundacional 1920', '2026-12-01', 'Registrado', 120, 'delicada', NULL, NULL, NULL, NULL, NULL, 1, 'Ministerio de Educación'),
+    ('DIG-0002', 'Colección fotográfica puerto 1950', '2026-12-05', 'en proceso', NULL, NULL, '600', TRUE, 25, NULL, NULL, 2, 'Archivo Nacional'),
+    ('DIG-0003', 'Planos originales estación central', '2026-12-10', 'Cerrado', NULL, NULL, NULL, NULL, NULL, 10, 'A1', 3, 'Ministerio de Obras Públicas'),
+    ('DIG-0004', 'Libro de actas escolares 1935', '2026-12-12', 'Registrado', 85, 'normal', NULL, NULL, NULL, NULL, NULL, 1, 'Ministerio de Educación'),
+    ('DIG-0005', 'Retratos históricos siglo XIX', '2026-12-15', 'en proceso', NULL, NULL, '300', FALSE, 40, NULL, NULL, 2, 'Museo Histórico Nacional');

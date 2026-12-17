@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DigitalizacionDao {
-    public List<TrabajoDigitalizacion> listarTodos() {
+    public List<TrabajoDigitalizacion> listarTodos() throws PersistenciaException{
         List<TrabajoDigitalizacion> listaTrabajos = new ArrayList<>();
         String sql = "SELECT * FROM servicio ORDER BY id";
 
@@ -49,7 +49,7 @@ public class DigitalizacionDao {
                 }
             }
         } catch (SQLException e) {
-            throw new IllegalArgumentException("Error al listar los trabajos desde la base de datos");
+            throw new PersistenciaException(" al listar los trabajos desde la base de datos");
         }
         return listaTrabajos;
     }

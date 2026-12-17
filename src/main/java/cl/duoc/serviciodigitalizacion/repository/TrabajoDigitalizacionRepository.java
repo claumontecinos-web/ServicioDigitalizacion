@@ -1,6 +1,7 @@
 package cl.duoc.serviciodigitalizacion.repository;
 
 import cl.duoc.serviciodigitalizacion.dao.DigitalizacionDao;
+import cl.duoc.serviciodigitalizacion.dao.PersistenciaException;
 import cl.duoc.serviciodigitalizacion.model.Plano;
 import cl.duoc.serviciodigitalizacion.model.TrabajoDigitalizacion;
 import cl.duoc.serviciodigitalizacion.model.DocEncuadernado;
@@ -20,14 +21,14 @@ public class TrabajoDigitalizacionRepository {
     public TrabajoDigitalizacionRepository() {
     }
 
-    public static List<TrabajoDigitalizacion> getTrabajosDigitalizacion(){
+    public static List<TrabajoDigitalizacion> getTrabajosDigitalizacion() throws PersistenciaException{
 
         listaTrabajosDigitalizacion.clear();
         cargarDigitalizaciones();
         return listaTrabajosDigitalizacion;
     }
 
-    public static void cargarDigitalizaciones() {
+    public static void cargarDigitalizaciones() throws PersistenciaException {
         listaTrabajosDigitalizacion.addAll(dao.listarTodos());
     }
 
@@ -66,7 +67,6 @@ public class TrabajoDigitalizacionRepository {
                 throw new IllegalArgumentException("solo se pueden tener hasta 8 trabajos de plano registrados activos");
 
         dao.insertar(nuevo);
-        listaTrabajosDigitalizacion.add(nuevo);
     }
 
     public static void actualizarTrabajo(TrabajoDigitalizacion actualizado) throws SQLException {
@@ -83,6 +83,5 @@ public class TrabajoDigitalizacionRepository {
 
     public static void eliminar(TrabajoDigitalizacion selecionado){
         dao.eliminar(selecionado.getId());
-        listaTrabajosDigitalizacion.remove(selecionado);
     }
 }

@@ -2,6 +2,8 @@ package cl.duoc.serviciodigitalizacion.model;
 
 import java.time.LocalDate;
 
+import static java.lang.Math.round;
+
 
 public class Fotografia extends TrabajoDigitalizacion implements IValorizable{
 
@@ -9,11 +11,13 @@ public class Fotografia extends TrabajoDigitalizacion implements IValorizable{
     private String resolucion;
     private boolean AColor;
 
+    public Fotografia() {
+    }
 
     public Fotografia(int id, String codigo, String descripcion, LocalDate fecha, String estado, int canImagenes, String resolucion, boolean AColor) {
         super(id, codigo, descripcion, fecha, estado);
         setCanImagenes(canImagenes);
-        this.resolucion = resolucion;
+        setResolucion(resolucion);
         this.AColor = AColor;
     }
 
@@ -33,10 +37,10 @@ public class Fotografia extends TrabajoDigitalizacion implements IValorizable{
     }
 
     public void setResolucion(String resolucion) {
-        if(resolucion.equals("300") || resolucion.equals("600") || resolucion.equals("1200")){
+        if(resolucion.trim().equals("300") || resolucion.trim().equals("600") || resolucion.trim().equals("1200")){
             this.resolucion = resolucion;
-        }
-        throw new IllegalArgumentException("resolucion no valida");
+        }else
+            throw new IllegalArgumentException("resolucion no valida");
     }
 
     public boolean isAColor() {
@@ -65,7 +69,7 @@ public class Fotografia extends TrabajoDigitalizacion implements IValorizable{
 
     @Override
     public int calcularValorFinal(){
-        return  (int) (calcularValor()+IVA*calcularValor());
+        return  (int) round((calcularValor()+IVA*calcularValor()));
     }
 
     @Override

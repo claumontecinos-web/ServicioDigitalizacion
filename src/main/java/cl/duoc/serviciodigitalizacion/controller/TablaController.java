@@ -1,6 +1,7 @@
 package cl.duoc.serviciodigitalizacion.controller;
 
 import cl.duoc.serviciodigitalizacion.App;
+import cl.duoc.serviciodigitalizacion.dao.PersistenciaException;
 import cl.duoc.serviciodigitalizacion.model.DocEncuadernado;
 import cl.duoc.serviciodigitalizacion.model.Fotografia;
 import cl.duoc.serviciodigitalizacion.model.TrabajoDigitalizacion;
@@ -61,8 +62,9 @@ public class TablaController {
 
     public void cargarTrabajos()  {
         try {
+
             listaObsTrabajos.setAll(TrabajoDigitalizacionRepository.getTrabajosDigitalizacion());
-        } catch (Exception e) {
+        } catch (PersistenciaException e) {
             mostrarError(e.getMessage());
         }
     }

@@ -22,7 +22,7 @@
                 <Insets bottom="10.0" left="20.0" right="20.0" top="20.0" />
             </padding>
             <children>
-                <Label text="Nuevo Trabajo de Digitalización">
+                <Label fx:id="tituloFormulario" text="Nuevo Trabajo de Digitalización">
                     <font>
                         <Font name="System Bold" size="20.0" />
                     </font>

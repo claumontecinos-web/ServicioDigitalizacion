@@ -7,6 +7,9 @@ public class Plano extends TrabajoDigitalizacion implements IValorizable{
     private int cantLaminas;
     private String formato;
 
+    public Plano() {
+    }
+
     public Plano(int id, String codigo, String descripcion, LocalDate fecha, String estado, int cantLaminas, String formato) {
         super(id, codigo, descripcion, fecha, estado);
         this.cantLaminas = cantLaminas;

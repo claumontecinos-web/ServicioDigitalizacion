@@ -32,11 +32,13 @@ public class Plano extends TrabajoDigitalizacion implements IValorizable{
     }
 
     public void setFormato(String  formato) {
-        if(formato.equals("A2") || formato.equals("A1") || formato.equals("A0")){
+        if(formato == null || formato.trim().isEmpty()){
+            throw new IllegalArgumentException("formato no puede estar vacio");
+        }
+        else if(formato.equalsIgnoreCase("A2") || formato.equalsIgnoreCase("A1") || formato.equalsIgnoreCase("A0")){
             this.formato = formato;
         }else
             throw new IllegalArgumentException("formato no valido");
-
     }
 
     @Override

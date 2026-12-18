@@ -63,7 +63,7 @@
                         <Font name="System Bold" size="12.0" />
                     </font>
                 </Label>
-                <Button mnemonicParsing="false" onAction="#abrirFormulario" text="Nuevo Servicio" />
+                <Button mnemonicParsing="false" onAction="#abrirFormulario" text="Nuevo " />
                 <Button mnemonicParsing="false" onAction="#actualizarTrabajo" text="Actualizar" />
                 <Button mnemonicParsing="false" onAction="#eliminarTrabajo" text="Eliminar Seleccionado" />
             </children>

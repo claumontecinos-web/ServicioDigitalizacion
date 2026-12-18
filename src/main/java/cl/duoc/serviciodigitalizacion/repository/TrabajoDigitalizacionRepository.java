@@ -4,11 +4,13 @@ import cl.duoc.serviciodigitalizacion.dao.IDigitalizacionDao;
 import cl.duoc.serviciodigitalizacion.dao.DigitalizacionDaoImp;
 import cl.duoc.serviciodigitalizacion.dao.PersistenciaException;
 import cl.duoc.serviciodigitalizacion.model.*;
+
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
 public class TrabajoDigitalizacionRepository {
-    private static final IDigitalizacionDao dao = new DigitalizacionDaoImp();
+    private static final DigitalizacionDaoImp dao = new DigitalizacionDaoImp();
 
     private static final List<TrabajoDigitalizacion> listaTrabajosDigitalizacion = new ArrayList<>();
 
@@ -21,7 +23,7 @@ public class TrabajoDigitalizacionRepository {
         return listaTrabajosDigitalizacion;
     }
 
-    public static void cargarDigitalizacionesBD() throws PersistenciaException {
+    public static void cargarDigitalizacionesBD() throws PersistenciaException{
         listaTrabajosDigitalizacion.clear();
         listaTrabajosDigitalizacion.addAll(dao.listarTodos());
     }
@@ -50,7 +52,7 @@ public class TrabajoDigitalizacionRepository {
             }
         }
         if (encontrados.isEmpty()){
-            throw new IllegalArgumentException("no se encontraron instituciones ");
+            throw new IllegalArgumentException("no se encontraron instituciones con ese nombre");
         }
         return encontrados;
     }

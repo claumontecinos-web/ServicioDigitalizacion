@@ -15,11 +15,11 @@ public abstract class TrabajoDigitalizacion {
 
     public TrabajoDigitalizacion(int id, String codigo, String descripcion, LocalDate fecha, String estado, String nombreInstitucion) {
         this.id = id;
-        this.codigo = codigo;
-        this.descripcion = descripcion;
+        setCodigo(codigo);
+        setDescripcion(descripcion);
         this.fecha = fecha;
         setEstado(estado);
-        this.nombreInstitucion = nombreInstitucion;
+        setNombreInstitucion(nombreInstitucion);
     }
 
     public int getId() {
@@ -35,6 +35,9 @@ public abstract class TrabajoDigitalizacion {
     }
 
     public void setCodigo(String codigo) {
+        if(codigo == null || codigo.trim().isEmpty()){
+            throw new IllegalArgumentException("el codigo no puede estar vacio");
+        }
         this.codigo = codigo;
     }
 
@@ -43,7 +46,7 @@ public abstract class TrabajoDigitalizacion {
     }
 
     public void setDescripcion(String descripcion) {
-        if(descripcion.trim().isEmpty())
+        if(descripcion == null || descripcion.trim().isEmpty() )
             throw new IllegalArgumentException("la descripcion no puede estar vacio");
         this.descripcion = descripcion;
     }
@@ -61,10 +64,14 @@ public abstract class TrabajoDigitalizacion {
     }
 
     public void setEstado(String estado) {
+
         if("Registrado".equalsIgnoreCase(estado) || "En proceso".equalsIgnoreCase(estado) || "Listo".equalsIgnoreCase(estado) || "Cerrado".equalsIgnoreCase(estado)){
             this.estado = estado;
-        }else
-            throw new IllegalArgumentException("estado no valido : "+estado);
+        }else if(estado == null || estado.trim().isEmpty()) {
+            throw new IllegalArgumentException("el estado no puede estar vacio");
+        }
+        else
+            throw new IllegalArgumentException("estado no valido ");
     }
 
     public String getNombreInstitucion() {
@@ -72,6 +79,9 @@ public abstract class TrabajoDigitalizacion {
     }
 
     public void setNombreInstitucion(String nombreInstitucion) {
+        if(nombreInstitucion == null || nombreInstitucion.trim().isEmpty()){
+            throw new IllegalArgumentException("el nombre de la institucion no puede estar vacio");
+        }
         this.nombreInstitucion = nombreInstitucion;
     }
 

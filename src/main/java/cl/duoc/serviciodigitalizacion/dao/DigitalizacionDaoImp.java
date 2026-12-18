@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DigitalizacionDaoImp implements IDigitalizacionDao {
-    public List<TrabajoDigitalizacion> listarTodos() throws PersistenciaException{
+    public List<TrabajoDigitalizacion> listarTodos()  throws PersistenciaException{
         List<TrabajoDigitalizacion> listaTrabajos = new ArrayList<>();
         String sql = "SELECT * FROM servicio ORDER BY id";
 
@@ -49,9 +49,9 @@ public class DigitalizacionDaoImp implements IDigitalizacionDao {
                 }
             }
         } catch (SQLException e) {
-            throw new PersistenciaException(" al listar los trabajos desde la base de datos");
+            throw new PersistenciaException(" al cargar los trabajos desde la db");
         }catch (IllegalArgumentException e){
-            throw new PersistenciaException("al listar desde la base de datos :"+e.getMessage());
+            throw new PersistenciaException("al cargar desde la bd :"+e.getMessage());
         }
         return listaTrabajos;
     }

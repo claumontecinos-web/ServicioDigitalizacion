@@ -37,7 +37,10 @@ public class Fotografia extends TrabajoDigitalizacion implements IValorizable{
     }
 
     public void setResolucion(String resolucion) {
-        if(resolucion.equals("300") || resolucion.equals("600") || resolucion.equals("1200")){
+        if(resolucion == null || resolucion.trim().isEmpty()){
+            throw new IllegalArgumentException( "resolucion vacio");
+        }
+        else if(resolucion.equals("300") || resolucion.equals("600") || resolucion.equals("1200")){
             this.resolucion = resolucion;
         }else
             throw new IllegalArgumentException("resolucion no valida");

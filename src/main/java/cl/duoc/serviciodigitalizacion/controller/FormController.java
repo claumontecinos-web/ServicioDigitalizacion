@@ -85,7 +85,6 @@ public class FormController {
         App.showView("tabla-view.fxml", "Trabajos Registrados");
     }
 
-
     @FXML
     private void guardarTrabajoDigitalizacion(){
         int id = 0;

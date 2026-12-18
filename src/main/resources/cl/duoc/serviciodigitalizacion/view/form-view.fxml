@@ -58,10 +58,10 @@
                         <TextField fx:id="txtFecha" promptText="Ej. AAAA-MM-DD" GridPane.columnIndex="3" GridPane.rowIndex="0" />
 
                         <Label text="Descripción:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                        <TextField fx:id="txtDescripcion" promptText="Ej. Acta fundacional 1920" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtDescripcion" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="1" />
 
                         <Label text="Institución:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                        <TextField fx:id="txtInstitucion" promptText="Ej. Ministerio de Educación" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="2" />
+                        <TextField fx:id="txtInstitucion" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="2" />
                     </children>
                 </GridPane>
 
@@ -98,7 +98,7 @@
                                     </rowConstraints>
                                     <children>
                                         <Label text="Cant. Páginas:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                                        <TextField fx:id="txtPaginas" promptText="Ej. 120" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                        <TextField fx:id="txtPaginas" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
                                         <Label text="Conservación:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
                                         <ComboBox fx:id="cmbConservacion" maxWidth="Infinity" promptText="Seleccione..." GridPane.columnIndex="1" GridPane.rowIndex="1" />
@@ -131,7 +131,7 @@
                                         <ComboBox fx:id="cmbResolucion" maxWidth="Infinity" promptText="Seleccione..." GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
                                         <Label text="Cant. Imágenes:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                                        <TextField fx:id="txtCantidadImagenes" promptText="Ej. 15" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                        <TextField fx:id="txtCantidadImagenes" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                                         <CheckBox fx:id="chkColor" mnemonicParsing="false" text="Digitalización a color" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                                     </children>
                                 </GridPane>
@@ -158,7 +158,7 @@
                                     </rowConstraints>
                                     <children>
                                         <Label text="Cant. Láminas:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                                        <TextField fx:id="txtCantidadLaminas" promptText="Ej. 10" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                        <TextField fx:id="txtCantidadLaminas" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
                                         <Label text="Formato:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
                                         <ComboBox fx:id="cmbFormato" maxWidth="Infinity" promptText="Seleccione..." GridPane.columnIndex="1" GridPane.rowIndex="1" />

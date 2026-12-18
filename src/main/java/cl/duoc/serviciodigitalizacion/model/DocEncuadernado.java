@@ -30,7 +30,10 @@ public class DocEncuadernado extends TrabajoDigitalizacion implements IValorizab
     }
 
     public void setConservacion(String conservacion) {
-        if(conservacion.equalsIgnoreCase("Normal") || conservacion.equalsIgnoreCase("Delicada"))
+        if(conservacion == null || conservacion.trim().isEmpty()){
+            throw new IllegalArgumentException("conservacion vacio");
+        }
+        else if(conservacion.equalsIgnoreCase("Normal") || conservacion.equalsIgnoreCase("Delicada"))
             this.conservacion = conservacion;
         else
             throw new IllegalArgumentException("conservacion no valido");

@@ -44,7 +44,7 @@ INSERT INTO tipo (nombre) VALUES
 
 INSERT INTO institucion (nombre) VALUES
     ('Ministerio de Educación'),
-    ('Archivo Nacional de Chile'),
+    ('Archivo Nacional'),
     ('Biblioteca Nacional'),
     ('Museo Histórico Nacional');
 

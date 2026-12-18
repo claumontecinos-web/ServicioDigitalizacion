@@ -1,11 +1,11 @@
 package cl.duoc.serviciodigitalizacion.repository;
 
-import cl.duoc.serviciodigitalizacion.dao.IDigitalizacionDao;
+
 import cl.duoc.serviciodigitalizacion.dao.DigitalizacionDaoImp;
 import cl.duoc.serviciodigitalizacion.dao.PersistenciaException;
 import cl.duoc.serviciodigitalizacion.model.*;
 
-import java.sql.SQLException;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -64,6 +64,4 @@ public class TrabajoDigitalizacionRepository {
     public static void setSeleccionado(TrabajoDigitalizacion seleccionado) {
         TrabajoDigitalizacionRepository.seleccionado = seleccionado;
     }
-
-
 }

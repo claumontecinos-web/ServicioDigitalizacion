@@ -65,7 +65,6 @@
                 </Label>
                 <Button mnemonicParsing="false" onAction="#abrirFormulario" text="Nuevo Servicio" />
                 <Button mnemonicParsing="false" onAction="#actualizarTrabajo" text="Actualizar" />
-                <Button mnemonicParsing="false" onAction="#cambiarEstado" text="Avanzar Estado" />
                 <Button mnemonicParsing="false" onAction="#eliminarTrabajo" text="Eliminar Seleccionado" />
             </children>
         </HBox>

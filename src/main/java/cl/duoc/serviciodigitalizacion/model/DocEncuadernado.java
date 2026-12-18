@@ -53,5 +53,5 @@ public class DocEncuadernado extends TrabajoDigitalizacion implements IValorizab
     @Override
     public  String getTipo(){
         return "Documento";
-    };
+    }
 }

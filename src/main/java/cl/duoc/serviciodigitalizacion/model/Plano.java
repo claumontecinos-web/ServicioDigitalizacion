@@ -21,7 +21,7 @@ public class Plano extends TrabajoDigitalizacion implements IValorizable{
     }
 
     public void setCantLaminas(int cantLaminas) {
-        if(cantLaminas < 0 || cantLaminas >500){
+        if(cantLaminas < 1 || cantLaminas >500){
             throw new IllegalArgumentException("la cantida de laminas debe ser de 1 a 500");
         }else
             this.cantLaminas = cantLaminas;
@@ -60,5 +60,5 @@ public class Plano extends TrabajoDigitalizacion implements IValorizable{
     @Override
     public  String getTipo(){
         return "Plano";
-    };
+    }
 }

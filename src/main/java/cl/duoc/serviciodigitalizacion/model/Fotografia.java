@@ -16,8 +16,8 @@ public class Fotografia extends TrabajoDigitalizacion implements IValorizable{
 
     public Fotografia(int id, String codigo, String descripcion, LocalDate fecha, String estado, String nombreInstitucion, int canImagenes, String resolucion, boolean AColor) {
         super(id, codigo, descripcion, fecha, estado, nombreInstitucion);
-        this.canImagenes = canImagenes;
-        this.resolucion = resolucion;
+        setCanImagenes(canImagenes);
+        setResolucion(resolucion);
         this.AColor = AColor;
     }
 
@@ -37,7 +37,7 @@ public class Fotografia extends TrabajoDigitalizacion implements IValorizable{
     }
 
     public void setResolucion(String resolucion) {
-        if(resolucion.trim().equals("300") || resolucion.trim().equals("600") || resolucion.trim().equals("1200")){
+        if(resolucion.equals("300") || resolucion.equals("600") || resolucion.equals("1200")){
             this.resolucion = resolucion;
         }else
             throw new IllegalArgumentException("resolucion no valida");

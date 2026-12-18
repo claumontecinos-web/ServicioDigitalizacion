@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="520.0" prefWidth="920.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.serviciodigitalizacion.controller.FromController">
+<BorderPane prefHeight="520.0" prefWidth="920.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.serviciodigitalizacion.controller.FormController">
     <top>
         <VBox spacing="5.0" BorderPane.alignment="CENTER">
             <padding>
@@ -52,9 +52,9 @@
                     </rowConstraints>
                     <children>
                         <Label text="Código:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                        <TextField fx:id="txtCodigo" promptText="Ej. DIG-001" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <TextField fx:id="txtCodigo" promptText="Ej. ARC-0001" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
-                        <Label text="Fecha:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                        <Label text="Fecha Registro:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
                         <TextField fx:id="txtFecha" promptText="Ej. AAAA-MM-DD" GridPane.columnIndex="3" GridPane.rowIndex="0" />
 
                         <Label text="Descripción:" GridPane.columnIndex="0" GridPane.rowIndex="1" />

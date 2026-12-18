@@ -17,7 +17,7 @@ import javafx.scene.control.TextField;
 import java.time.LocalDate;
 
 
-public class FromController {
+public class FormController {
 
     @FXML Label tituloFormulario;
 
@@ -117,10 +117,10 @@ public class FromController {
         }
 
         if(codigo.length() != 8){
-            throw new IllegalArgumentException("el codigo debe tener 8 caracteres. ejemplo: DIG-0001");
+            throw new IllegalArgumentException("el codigo debe tener 8 caracteres. ejemplo: ARC-0001");
         }
-        if(!codigo.startsWith("DIG-"))
-            throw new IllegalArgumentException("el codigo debe comensar con DIG-");
+        if(!codigo.startsWith("ARC-"))
+            throw new IllegalArgumentException("el codigo debe comenzar con ARC-");
 
         String numeros = codigo.substring(4);
         int numeroInt;
@@ -184,7 +184,7 @@ public class FromController {
             try {
                 canImagenes = Integer.parseInt(canImagenesTexto);
             } catch (NumberFormatException e) {
-                throw new IllegalArgumentException("la cantida de imagenes debe ser un numero entero");
+                throw new IllegalArgumentException("la cantidad de imagenes debe ser un numero entero");
             }
 
             boolean aColor = chkColor.isSelected();

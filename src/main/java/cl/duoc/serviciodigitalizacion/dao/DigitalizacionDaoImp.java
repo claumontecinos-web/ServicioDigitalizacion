@@ -1,16 +1,13 @@
 package cl.duoc.serviciodigitalizacion.dao;
 
 import cl.duoc.serviciodigitalizacion.database.DatabaseConnection;
-import cl.duoc.serviciodigitalizacion.model.DocEncuadernado;
-import cl.duoc.serviciodigitalizacion.model.Plano;
-import cl.duoc.serviciodigitalizacion.model.TrabajoDigitalizacion;
-import cl.duoc.serviciodigitalizacion.model.Fotografia;
+import cl.duoc.serviciodigitalizacion.model.*;
 
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DigitalizacionDaoImp implements DigitalizacionDao{
+public class DigitalizacionDaoImp implements IDigitalizacionDao {
     public List<TrabajoDigitalizacion> listarTodos() throws PersistenciaException{
         List<TrabajoDigitalizacion> listaTrabajos = new ArrayList<>();
         String sql = "SELECT * FROM servicio ORDER BY id";
@@ -101,7 +98,7 @@ public class DigitalizacionDaoImp implements DigitalizacionDao{
                 ps.setDate(3, Date.valueOf(plano.getFecha()));
                 ps.setString(4,plano.getEstado());
                 ps.setString(5,plano.getNombreInstitucion());
-                ps.setInt(56, plano.getCantLaminas());
+                ps.setInt(6, plano.getCantLaminas());
                 ps.setString(7,plano.getFormato());
                 ps.setInt(8, 3);
                 ps.executeUpdate();
@@ -167,7 +164,7 @@ public class DigitalizacionDaoImp implements DigitalizacionDao{
 
     }
 
-    public void eliminar(int idd){
+    public void eliminar(int idd) throws PersistenciaException{
         String sql = "DELETE FROM servicio WHERE id=?";
         Connection con = null;
         try {
@@ -176,7 +173,8 @@ public class DigitalizacionDaoImp implements DigitalizacionDao{
             ps.setInt(1, idd);
             ps.executeUpdate();
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            throw new PersistenciaException("error al eliminar en bd");
         }
     }
+
 }

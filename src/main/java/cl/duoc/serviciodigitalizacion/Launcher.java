@@ -10,7 +10,6 @@ public class Launcher extends Application{
         App.setStage(stage);
         App.showView("tabla-view.fxml", "Trabajos registrados");
     }
-
     public static void main(String[] args) {launch(args);
     }
 }

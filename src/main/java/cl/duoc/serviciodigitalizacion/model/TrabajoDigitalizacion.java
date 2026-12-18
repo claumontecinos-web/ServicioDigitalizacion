@@ -64,7 +64,7 @@ public abstract class TrabajoDigitalizacion {
         if("Registrado".equalsIgnoreCase(estado) || "En proceso".equalsIgnoreCase(estado) || "Listo".equalsIgnoreCase(estado) || "Cerrado".equalsIgnoreCase(estado)){
             this.estado = estado;
         }else
-            throw new IllegalArgumentException("estado no valido : ["+estado+"]");
+            throw new IllegalArgumentException("estado no valido : "+estado);
     }
 
     public String getNombreInstitucion() {

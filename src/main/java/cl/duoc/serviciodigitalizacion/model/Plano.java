@@ -22,7 +22,7 @@ public class Plano extends TrabajoDigitalizacion implements IValorizable{
 
     public void setCantLaminas(int cantLaminas) {
         if(cantLaminas < 1 || cantLaminas >500){
-            throw new IllegalArgumentException("la cantida de laminas debe ser de 1 a 500");
+            throw new IllegalArgumentException("la cantidad de laminas debe ser de 1 a 500");
         }else
             this.cantLaminas = cantLaminas;
     }

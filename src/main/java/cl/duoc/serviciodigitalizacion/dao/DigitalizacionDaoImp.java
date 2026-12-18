@@ -113,7 +113,6 @@ public class DigitalizacionDaoImp implements IDigitalizacionDao {
         try {
             if (digitalizacion instanceof DocEncuadernado) {
                 DocEncuadernado doc=(DocEncuadernado) digitalizacion;
-                System.out.println(doc.getId());
                 String sql = "UPDATE servicio SET codigo=?, descripcion=?, fecha=?,estado=?,nombre_institucion=?,paginas=?,conservacion=?,id_tipo=1 WHERE id=?";
                 Connection con = DatabaseConnection.getConnection();
                 PreparedStatement ps = con.prepareStatement(sql);
@@ -128,7 +127,6 @@ public class DigitalizacionDaoImp implements IDigitalizacionDao {
                 ps.executeUpdate();
             }else if (digitalizacion instanceof Fotografia) {
                 Fotografia foto = (Fotografia) digitalizacion;
-                System.out.println(foto.getId());
                 String sql = "UPDATE servicio SET codigo=?, descripcion=?, fecha=?,estado=?,nombre_institucion=?,resolucion=?,cantidad_imagenes=?,color=?,id_tipo=2 WHERE id=?";
                 Connection con = DatabaseConnection.getConnection();
                 PreparedStatement ps = con.prepareStatement(sql);
@@ -144,7 +142,6 @@ public class DigitalizacionDaoImp implements IDigitalizacionDao {
                 ps.executeUpdate();
             }else if(digitalizacion instanceof Plano){
                 Plano plano = (Plano) digitalizacion;
-                System.out.println(plano.getId());
                 String sql = "UPDATE servicio SET codigo=?, descripcion=?, fecha=?,estado=?,nombre_institucion=?,cantidad_laminas=?,formato=?,id_tipo=3 WHERE id=?";
                 Connection con = DatabaseConnection.getConnection();
                 PreparedStatement ps = con.prepareStatement(sql);

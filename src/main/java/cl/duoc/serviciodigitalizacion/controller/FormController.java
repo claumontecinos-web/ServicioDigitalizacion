@@ -8,10 +8,7 @@ import cl.duoc.serviciodigitalizacion.model.Plano;
 import cl.duoc.serviciodigitalizacion.model.TrabajoDigitalizacion;
 import cl.duoc.serviciodigitalizacion.repository.TrabajoDigitalizacionRepository;
 import javafx.fxml.FXML;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 
 
 import java.time.LocalDate;
@@ -20,6 +17,8 @@ import java.time.LocalDate;
 public class FormController {
 
     @FXML Label tituloFormulario;
+    @FXML Button btnActualizar;
+    @FXML Button btnGuardar;
 
     @FXML TextField txtCodigo;
     @FXML TextField txtDescripcion;
@@ -46,6 +45,7 @@ public class FormController {
         cmbConservacion.getItems().addAll("Normal","Delicada");
         cmbResolucion.getItems().addAll("300","600","1200");
         cmbFormato.getItems().addAll("A2","A1","A0");
+        btnActualizar.setDisable(true);
 
         txtFecha.setText(String.valueOf(LocalDate.now()));
 
@@ -82,133 +82,286 @@ public class FormController {
     @FXML
     private void volverTabla() {
         TrabajoDigitalizacionRepository.setSeleccionado(null);
-        App.showView("tabla-view.fxml", "Lista de servicio");
+        App.showView("tabla-view.fxml", "Trabajos Registrados");
     }
+
 
     @FXML
     private void guardarTrabajoDigitalizacion(){
-        TrabajoDigitalizacion digitalizacion;
-        try {
-            digitalizacion = crearFormulario();
-            if(estaActualizando()){
-                TrabajoDigitalizacionRepository.actualizarTrabajo(digitalizacion);
-            }else
-                TrabajoDigitalizacionRepository.guardarNuevoTrabajo(digitalizacion);
-            volverTabla();
-        } catch (IllegalArgumentException e) {
-            mostrarError(e.getMessage());
-        } catch (PersistenciaException e) {
-            mostrarError(e.getMessage());
-        }
-    }
-
-    private TrabajoDigitalizacion crearFormulario() {
         int id = 0;
         String estado = "Registrado";
 
-        if(estaActualizando()){
-            id = TrabajoDigitalizacionRepository.getSeleccionado().getId();
-            estado = TrabajoDigitalizacionRepository.getSeleccionado().getEstado();
-        }
-
         String codigo = txtCodigo.getText().trim().toUpperCase();
         if (codigo.trim().isEmpty()){
-            throw new IllegalArgumentException("codigo vacio");
+            mostrarError("codigo vacio");
+            return;
         }
 
         if(codigo.length() != 8){
-            throw new IllegalArgumentException("el codigo debe tener 8 caracteres. ejemplo: ARC-0001");
+            mostrarError("el codigo debe tener 8 caracteres. ejemplo: ARC-0001");
+            return;
         }
-        if(!codigo.startsWith("ARC-"))
-            throw new IllegalArgumentException("el codigo debe comenzar con ARC-");
-
+        if(!codigo.startsWith("ARC-")) {
+            mostrarError("el codigo debe comenzar con ARC-");
+            return;
+        }
         String numeros = codigo.substring(4);
         int numeroInt;
         try {
             numeroInt = Integer.parseInt(numeros);
 
         }catch (NumberFormatException e ){
-            throw new IllegalArgumentException("los ultimos cuatro caracteres del codigo deben ser numeros");
+            mostrarError("los ultimos cuatro caracteres del codigo deben ser numeros");
+            return;
         }
-
 
         String descripcion = txtDescripcion.getText();
         if(descripcion.trim().isEmpty()){
-            throw new IllegalArgumentException("descripcion vacio");
+            mostrarError("descripcion vacio");
+            return;
         }
 
         String institucion = txtInstitucion.getText();
         if(institucion.trim().isEmpty()){
-            throw new IllegalArgumentException("institucion vacio");
+            mostrarError("institucion vacio");
+            return;
         }
 
         LocalDate fecha;
         try {
             fecha = LocalDate.parse(txtFecha.getText());
         } catch (Exception e) {
-            throw new IllegalArgumentException("fecha no valida");
+            mostrarError("fecha no valida");
+            return;
         }
         if (cmbTipo.getValue() == null) {
-            throw new IllegalArgumentException("seleccione un tipo");
+            mostrarError("seleccione un tipo");
+            return;
         }
 
         if (cmbTipo.getValue().equals("Documento")) {
             String paginasTexto = txtPaginas.getText();
             if(paginasTexto.trim().isEmpty()){
-                throw new IllegalArgumentException("numero de paginas vacio");
+                mostrarError("numero de paginas vacio");
+                return;
             }
             int paginas;
             try {
-                 paginas = Integer.parseInt(txtPaginas.getText());
+                paginas = Integer.parseInt(txtPaginas.getText());
             } catch (NumberFormatException e) {
-                throw new IllegalArgumentException("cantidad de paginas debe ser un numero entero");
+                mostrarError("cantidad de paginas debe ser un numero entero");
+                return;
             }
 
             if (cmbConservacion.getValue() == null) {
-                throw new IllegalArgumentException("seleccione un tipo de conservacion");
+                mostrarError("seleccione un tipo de conservacion");
+                return;
             }
             String conservacion = (String) cmbConservacion.getValue();
-            return new DocEncuadernado(id, codigo, descripcion, fecha, estado, institucion,paginas, conservacion);
+
+            try {
+                DocEncuadernado d = new DocEncuadernado(id, codigo, descripcion, fecha, estado, institucion,paginas, conservacion);
+                TrabajoDigitalizacionRepository.guardarNuevoTrabajo( d);
+            } catch (PersistenciaException e) {
+               mostrarError(e.getMessage());
+               return;
+            }catch (IllegalArgumentException e){
+                mostrarError(e.getMessage());
+                return;
+            }
 
         } else if (cmbTipo.getValue().equals("Fotografia")) {
             if (cmbResolucion.getValue() == null) {
-                throw new IllegalArgumentException("seleccione la resolucion");
+                mostrarError("seleccione la resolucion");
+                return;
             }
             String resolucion = (String) cmbResolucion.getValue();
 
             String canImagenesTexto = txtCantidadImagenes.getText();
             if(canImagenesTexto.trim().isEmpty()){
-                throw  new IllegalArgumentException("cantidad de imagenes vacio");
+                mostrarError("cantidad de imagenes vacio");
+                return;
             }
             int canImagenes;
             try {
                 canImagenes = Integer.parseInt(canImagenesTexto);
             } catch (NumberFormatException e) {
-                throw new IllegalArgumentException("la cantidad de imagenes debe ser un numero entero");
+                mostrarError("la cantidad de imagenes debe ser un numero entero");
+                return;
             }
 
             boolean aColor = chkColor.isSelected();
-            return new Fotografia(id, codigo, descripcion, fecha, estado, institucion,canImagenes, resolucion, aColor);
 
+            try {
+                Fotografia f = new Fotografia(id, codigo, descripcion, fecha, estado, institucion,canImagenes, resolucion, aColor);
+                TrabajoDigitalizacionRepository.guardarNuevoTrabajo(f);
+            } catch (PersistenciaException e) {
+                mostrarError(e.getMessage());
+                return;
+            }catch (IllegalArgumentException e) {
+                mostrarError(e.getMessage());
+                return;
+            }
         }else if (cmbTipo.getValue().equals("Plano")){
             String canLaminasTexto = txtCantidadLaminas.getText();
             if(canLaminasTexto.trim().isEmpty()){
-                throw new IllegalArgumentException("cantidad de laminas vacio");
+                mostrarError("cantidad de laminas vacio");
+                return;
             }
             int canLaminas;
             try {
-                 canLaminas = Integer.parseInt(txtCantidadLaminas.getText());
+                canLaminas = Integer.parseInt(txtCantidadLaminas.getText());
             } catch (NumberFormatException e) {
-                throw new IllegalArgumentException("la cantidad de laminas debe ser un entero");
+                mostrarError("la cantidad de laminas debe ser un entero");
+                return;
             }
 
             if(cmbFormato.getValue() == null){
-                throw new IllegalArgumentException("selecione un formato");
+                mostrarError("selecione un formato");
+                return;
             }
             String formato = String.valueOf(cmbFormato.getValue());
-            return new Plano(id,codigo,descripcion,fecha,estado,institucion,canLaminas,formato);
-        }else
-            throw new IllegalArgumentException("tipo no valido");
+
+            try {
+                Plano p = new Plano(id,codigo,descripcion,fecha,estado,institucion,canLaminas,formato);
+                TrabajoDigitalizacionRepository.guardarNuevoTrabajo(p);
+            } catch (PersistenciaException e) {
+                mostrarError(e.getMessage());
+                return;
+            }catch (IllegalArgumentException e){
+                mostrarError(e.getMessage());
+                return;
+            }
+        }
+        volverTabla();
+    }
+
+    @FXML
+    private void actualizarTrabajoDigitalizacion(){
+        TrabajoDigitalizacion seleccionado = TrabajoDigitalizacionRepository.getSeleccionado();
+        int id = seleccionado.getId();
+        String estado = seleccionado.getEstado();
+        String codigo = seleccionado.getCodigo();
+
+        String descripcion = txtDescripcion.getText().trim();
+        if(descripcion.trim().isEmpty()){
+            mostrarError("descripcion vacio");
+            return;
+        }
+
+        String institucion = txtInstitucion.getText().trim();
+        if(institucion.trim().isEmpty()){
+            mostrarError("institucion vacio");
+            return;
+        }
+
+        LocalDate fecha;
+        try {
+            fecha = LocalDate.parse(txtFecha.getText());
+        } catch (Exception e) {
+            mostrarError("fecha no valida");
+            return;
+        }
+        if (cmbTipo.getValue() == null) {
+            mostrarError("seleccione un tipo");
+            return;
+        }
+
+        if (cmbTipo.getValue().equals("Documento")) {
+            String paginasTexto = txtPaginas.getText();
+            if(paginasTexto.trim().isEmpty()){
+                mostrarError("numero de paginas vacio");
+                return;
+            }
+            int paginas;
+            try {
+                paginas = Integer.parseInt(txtPaginas.getText());
+            } catch (NumberFormatException e) {
+                mostrarError("cantidad de paginas debe ser un numero entero");
+                return;
+            }
+
+            if (cmbConservacion.getValue() == null) {
+                mostrarError("seleccione un tipo de conservacion");
+                return;
+            }
+            String conservacion = (String) cmbConservacion.getValue();
+
+            try {
+                DocEncuadernado d = new DocEncuadernado(id, codigo, descripcion, fecha, estado, institucion,paginas, conservacion);
+                TrabajoDigitalizacionRepository.actualizarTrabajo( d);
+            } catch (PersistenciaException e) {
+                mostrarError(e.getMessage());
+                return;
+            }catch (IllegalArgumentException e){
+                mostrarError(e.getMessage());
+                return;
+            }
+
+        } else if (cmbTipo.getValue().equals("Fotografia")) {
+            if (cmbResolucion.getValue() == null) {
+                mostrarError("seleccione la resolucion");
+                return;
+            }
+            String resolucion = (String) cmbResolucion.getValue();
+
+            String canImagenesTexto = txtCantidadImagenes.getText();
+            if(canImagenesTexto.trim().isEmpty()){
+                mostrarError("cantidad de imagenes vacio");
+                return;
+            }
+            int canImagenes;
+            try {
+                canImagenes = Integer.parseInt(canImagenesTexto);
+            } catch (NumberFormatException e) {
+                mostrarError("la cantidad de imagenes debe ser un numero entero");
+                return;
+            }
+
+            boolean aColor = chkColor.isSelected();
+
+            try {
+                Fotografia f = new Fotografia(id, codigo, descripcion, fecha, estado, institucion,canImagenes, resolucion, aColor);
+                TrabajoDigitalizacionRepository.actualizarTrabajo(f);
+            } catch (PersistenciaException e) {
+                mostrarError(e.getMessage());
+                return;
+            }catch (IllegalArgumentException e) {
+                mostrarError(e.getMessage());
+                return;
+            }
+        }else if (cmbTipo.getValue().equals("Plano")){
+            String canLaminasTexto = txtCantidadLaminas.getText();
+            if(canLaminasTexto.trim().isEmpty()){
+                mostrarError("cantidad de laminas vacio");
+                return;
+            }
+            int canLaminas;
+            try {
+                canLaminas = Integer.parseInt(txtCantidadLaminas.getText());
+            } catch (NumberFormatException e) {
+                mostrarError("la cantidad de laminas debe ser un entero");
+                return;
+            }
+
+            if(cmbFormato.getValue() == null){
+                mostrarError("selecione un formato");
+                return;
+            }
+            String formato = String.valueOf(cmbFormato.getValue());
+
+            try {
+                Plano p = new Plano(id,codigo,descripcion,fecha,estado,institucion,canLaminas,formato);
+                TrabajoDigitalizacionRepository.actualizarTrabajo(p);
+            } catch (PersistenciaException e) {
+                mostrarError(e.getMessage());
+                return;
+            }catch (IllegalArgumentException e){
+                mostrarError(e.getMessage());
+                return;
+            }
+        }
+        volverTabla();
     }
 
     @FXML
@@ -216,6 +369,8 @@ public class FormController {
 
         TrabajoDigitalizacion trabajoSeleccionado = TrabajoDigitalizacionRepository.getSeleccionado();
         txtCodigo.setDisable(true);
+        btnActualizar.setDisable(false);
+        btnGuardar.setDisable(true);
 
         txtCodigo.setText(trabajoSeleccionado.getCodigo());
         txtFecha.setText(String.valueOf(trabajoSeleccionado.getFecha()));
